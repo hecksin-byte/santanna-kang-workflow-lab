@@ -1,0 +1,3 @@
+# Keep LF line endings in every checkout, including Windows with core.autocrlf=true.
+# The render stamp fingerprints source files byte for byte, and the shell scripts need LF.
+* text=auto eol=lf

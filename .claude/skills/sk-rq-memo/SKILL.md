@@ -71,15 +71,15 @@ While the user is away, only the literature search of step 3 may run; the memo w
 ## Examples
 
 ### Example 1: A new term paper
-**User says:** "새 텀페이퍼 시작할게. 폴더 이름은 rice-water."
+**User says:** "새 텀페이퍼 시작할게. 폴더 이름은 my-paper."
 **Actions:**
 1. No memo, no scripts, manuscript or flow map under that name: a new paper.
 2. Copy the template, ask for the intensity; the user picks `light`.
 3. The user writes the four fields; you then critique them as questions; the user accepts.
-**Result:** `quality_reports/papers/rice-water/rq-memo.md`, version Q1, C1, with a dated first row.
+**Result:** `quality_reports/papers/my-paper/rq-memo.md`, version Q1, C1, with a dated first row.
 
 ### Example 2: An analysis request on a paper without a memo
-**User says:** "rice-water 자료로 회귀 돌려줘."
+**User says:** "my-paper 자료로 회귀 돌려줘."
 **Actions:**
 1. No memo and no earlier work: a new paper.
 2. Say that the workflow starts with the memo, and run steps 2–5 before any analysis.

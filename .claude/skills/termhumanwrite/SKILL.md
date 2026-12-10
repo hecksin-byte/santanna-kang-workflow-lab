@@ -7,7 +7,7 @@ argument-hint: <submission file (.hwp/.hwpx/.tex/.docx)> [page limit] [notes]
 
 # Term paper human writing
 
-Built from the user's requests in the 2026-12-01 session on the consumer-economics rice term paper (user decision 2026-12-01). Use it on a term paper that is already written and only needs its final content and style pass. For journal papers use the sibling `/paperhumanwrite`, which keeps claim sentences author-first, calibrates to the target journal and logs AI use for disclosure.
+Built from the user's requests in the 2026-12-01 session on a course term paper (user decision 2026-12-01). Use it on a term paper that is already written and only needs its final content and style pass. For journal papers use the sibling `/paperhumanwrite`, which keeps claim sentences author-first, calibrates to the target journal and logs AI use for disclosure.
 
 The user talks with you in Korean. Briefs to the reviewers are in English.
 
@@ -30,8 +30,7 @@ The user talks with you in Korean. Briefs to the reviewers are in English.
 ## 3. Review rounds (Astra xhigh and Neon xhigh, same brief, independent)
 
 Send every round to both reviewers in parallel and in the background:
-- Astra: `python -I ~/.codex/helpers/model_bridge.py astra --effort xhigh --mode read --cwd <folder> --prompt-file <request.md> --output <answer.txt> --timeout 3000`
-- Second reviewer: this repository does not ship the owner's mailbox bridge to Gemini Neon. Use any second independent model you can call, with the same brief, in parallel with the first.
+- This repository does not ship the owner's bridges to GPT Astra and Gemini Neon. Use two independent models you can call, with the same brief, in parallel.
 - Within 1 minute, check that both started.
 - Attach the PDF and a text dump of the submission copy. Do not attach unrelated private data.
 
@@ -62,7 +61,7 @@ Constraints for every brief:
 - Keep every fact, number, citation, hypothesis, equation reference and design detail. Add no claims.
 - Do not reopen settled design decisions or the user's earlier choices. Name them in the brief.
 - Each revised paragraph is no longer than the original. The paper keeps its page count.
-- Fix factual problems found along the way (for example an attribute list that wrongly includes price, an overclaim such as "rice is inferior" from a cross-section, an undefined acronym).
+- Fix factual problems found along the way (for example an attribute list that wrongly includes a variable the design excludes, a causal overclaim drawn from a cross-section, an undefined acronym).
 
 Before/after self-check (information for the user, no journal thresholds): run `python -I ../paperhumanwrite/tools/style_metrics.py <after.txt> --before <before.txt>` on the text dumps of the copy before and after the merge, and report word count, mean sentence length, sentence-length CV, the short-sentence share and paragraph length. Convert the UTF-16 dumps to UTF-8 first; inline equations and table text in a Hangul dump can skew the counts, so read the numbers as rough. If mean sentence length fell by 2.5 words or more, or CV fell and a changed passage now reads in a repeated rhythm, show those passages to the user. The plain-English target and the page limit stay.
 
@@ -70,7 +69,7 @@ Before/after self-check (information for the user, no journal thresholds): run `
 
 - Take a factual or logical fix when both reviewers agree on it.
 - Where the reviewers diverge, take the plainer text. Prefer the version that keeps the author's argument sentence (for example the explicit gap statement in the introduction).
-- Keep the user's earlier decisions even if a reviewer proposes otherwise. Example: in the rice paper, H2's reasons put ability to pay before health.
+- Keep the user's earlier decisions even if a reviewer proposes otherwise. Example: the order of reasons the user chose for a hypothesis.
 - Skip edits whose "current text" would span an equation object. Edit the prose on either side instead.
 - Write the merged list as `edits.json`: `[{"id": "...", "find": "exact current text", "replace": "new text"}, ...]`.
 

@@ -30,6 +30,8 @@ ROOT_ALLOW = {
     # The owner's Korean user manual, kept at the root so it is the first thing
     # seen on the repository page (owner decision 2026-11-27).
     "사용설명서.md",
+    # The Korean install guide of the lab release, next to the user manual.
+    "시작하기.md",
 }
 ROOT_ALLOW_DIRS = {
     ".claude", ".git", ".github", ".githooks", ".vscode", "Figures", "Preambles",

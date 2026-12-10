@@ -1,6 +1,6 @@
 # My Claude Code Setup
 
-> **한국어 사용설명서:** 이 저장소의 사용법(Sant'Anna-Kang Workflow)은 [사용설명서.md](사용설명서.md)에 있습니다.
+> **한국어 안내:** 처음 설치하는 순서는 [시작하기.md](시작하기.md)에, 이 저장소의 사용법(Sant'Anna-Kang Workflow)은 [사용설명서.md](사용설명서.md)에 있습니다.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Changelog](https://img.shields.io/badge/See-CHANGELOG-blue.svg)](CHANGELOG.md)
