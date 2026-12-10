@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+sync-personal-skills.py — keep the repository copies of the owner's personal
+skills paper-flow-map, termhumanwrite and paperhumanwrite in step with the
+personal versions in ~/.claude/skills/.
+
+The personal version is the source of truth. On the owner's PC Claude Code
+loads it, because a personal skill overrides a project skill of the same name
+(https://code.claude.com/docs/en/skills); the copy here is for people who
+clone this repository. The third-party skills econ-write and econ-review are
+not bundled (owner decision 2026-11-29): README.md says how to install them,
+and this script never copies them.
+
+  python3 scripts/sync-personal-skills.py           # dry run (default): what would change
+  python3 scripts/sync-personal-skills.py --apply   # copy, then re-apply the repo-only edits
+  python3 scripts/sync-personal-skills.py --check   # warnings only, always exits 0 (backtest)
+
+Repo-only edits, re-applied on every --apply:
+  - left out: __pycache__/ and *.pyc;
+  - paper-flow-map/SKILL.md: the "Codex copy:" and "Tool folder:" lines name
+    folders on the owner's PC and are replaced with project-relative wording,
+    and the "Samples:" sentence (research folders and private artifact links)
+    is cut from its line;
+  - termhumanwrite/SKILL.md and paperhumanwrite/SKILL.md: the one line that
+    gives the reviewer commands on the owner's PC (the "- Neon: " line and the
+    "Reviewer commands (owner's PC): " line) is replaced with generic wording.
+--apply refuses to write a copy that would still hold a drive path (D:/,
+C:/Users/...) or a claude.ai/artifact/ link; check-repo-hygiene.py rejects the
+same patterns in the committed copy.
+Text files are compared and written with LF line endings.
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import re
+import shutil
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+DEST_ROOT = REPO / ".claude" / "skills"
+DEFAULT_SOURCE = Path.home() / ".claude" / "skills"
+# The same names are BUNDLED_SKILLS in check-spec-conformance.py, check-skill-integrity.py
+# and check-repo-hygiene.py: the first two treat findings inside these copies as advisories,
+# and check-repo-hygiene.py rejects machine paths and private links in them.
+SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite")
+
+EXCLUDE_DIRS = {"__pycache__"}
+EXCLUDE_SUFFIXES = (".pyc",)
+LINE_EDITS = {
+    ("paper-flow-map", "SKILL.md"): {
+        "Codex copy: ": (
+            "Project copy: this folder ships with the repository "
+            "(`.claude/skills/paper-flow-map/`). The repository owner's personal skill of the "
+            "same name is the source of truth, and `scripts/sync-personal-skills.py` refreshes "
+            "this copy from it. Codex does not publish, so a `flow-map.html` that Codex changed "
+            "is published from a Claude session."
+        ),
+        "Tool folder: ": (
+            "Tool folder: the folder that holds this SKILL.md "
+            "(`.claude/skills/paper-flow-map/` in this repository; `$K` below)"
+        ),
+    },
+    ("termhumanwrite", "SKILL.md"): {
+        "- Neon: ": (
+            "- Second reviewer: this repository does not ship the owner's mailbox bridge to "
+            "Gemini Neon. Use any second independent model you can call, with the same brief, "
+            "in parallel with the first."
+        ),
+    },
+    ("paperhumanwrite", "SKILL.md"): {
+        "Reviewer commands (owner's PC): ": (
+            "Reviewer commands: this repository does not ship the owner's bridges to GPT Astra "
+            "and Gemini Neon. Use two independent models you can call (for example GPT through "
+            "the Codex CLI and a second model through your own script), with the same brief, in "
+            "parallel."
+        ),
+    },
+}
+# Text cut from the one line that holds its label, from the label to the end of that line.
+LABEL_CUTS = {
+    ("paper-flow-map", "SKILL.md"): ("Samples: ",),
+}
+# Machine paths and private links; check-repo-hygiene.py holds the same pattern.
+LEAK = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]|claude\.ai/artifact/|/(?:home|Users)/[^/\s`'\"]+/")
+MAX_DIFFS = 3
+MAX_DIFF_LINES = 40
+
+
+def is_text(data: bytes) -> bool:
+    if b"\0" in data:
+        return False
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def normalise(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n") if is_text(data) else data
+
+
+def list_files(root: Path) -> dict[str, Path]:
+    files = {}
+    for p in sorted(root.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(root)
+        if any(part in EXCLUDE_DIRS for part in rel.parts):
+            continue
+        if p.suffix in EXCLUDE_SUFFIXES:
+            continue
+        files[rel.as_posix()] = p
+    return files
+
+
+def apply_line_edits(skill: str, rel: str, data: bytes, problems: list[str]) -> bytes:
+    edits = LINE_EDITS.get((skill, rel), {})
+    cuts = LABEL_CUTS.get((skill, rel), ())
+    if not edits and not cuts:
+        return data
+    lines = data.decode("utf-8").split("\n")
+    for prefix, replacement in edits.items():
+        hits = [i for i, line in enumerate(lines) if line.startswith(prefix)]
+        if len(hits) != 1:
+            problems.append(f"{skill}/{rel}: expected one line starting with {prefix!r}, "
+                            f"found {len(hits)} — update LINE_EDITS in this script")
+            continue
+        lines[hits[0]] = replacement
+    drop = set()
+    for label in cuts:
+        hits = [i for i, line in enumerate(lines) if label in line]
+        if len(hits) != 1 or lines[hits[0]].count(label) != 1:
+            problems.append(f"{skill}/{rel}: expected the label {label!r} once, found it on "
+                            f"{len(hits)} line(s) — update LABEL_CUTS in this script")
+            continue
+        kept = lines[hits[0]].split(label)[0].rstrip()
+        if kept:
+            lines[hits[0]] = kept
+        else:
+            drop.add(hits[0])
+    lines = [line for i, line in enumerate(lines) if i not in drop]
+    return "\n".join(lines).encode("utf-8")
+
+
+def expected_tree(source: Path, skill: str, problems: list[str]) -> dict[str, bytes]:
+    tree = {}
+    for rel, path in list_files(source / skill).items():
+        data = normalise(path.read_bytes())
+        tree[rel] = apply_line_edits(skill, rel, data, problems)
+    for rel, data in tree.items():
+        if is_text(data):
+            m = LEAK.search(data.decode("utf-8"))
+            if m:
+                problems.append(f"{skill}/{rel}: holds a machine path or private link "
+                                f"({m.group(0)}) — add a repo-only edit for it")
+    return tree
+
+
+def compare(skill: str, tree: dict[str, bytes]) -> tuple[list[str], list[str], list[str]]:
+    current = {rel: normalise(p.read_bytes()) for rel, p in list_files(DEST_ROOT / skill).items()}
+    added = sorted(set(tree) - set(current))
+    removed = sorted(set(current) - set(tree))
+    changed = sorted(rel for rel in set(tree) & set(current) if tree[rel] != current[rel])
+    return added, changed, removed
+
+
+def show_diff(skill: str, rel: str, tree: dict[str, bytes]) -> None:
+    dest = DEST_ROOT / skill / rel
+    old = normalise(dest.read_bytes()) if dest.is_file() else b""
+    new = tree.get(rel, b"")
+    print(f"\n--- {skill}/{rel}")
+    if not (is_text(old) and is_text(new)):
+        print(f"  binary file differs ({len(old)} bytes -> {len(new)} bytes)")
+        return
+    diff = list(difflib.unified_diff(old.decode("utf-8").splitlines(), new.decode("utf-8").splitlines(),
+                                     "repository copy", "personal version (after repo-only edits)",
+                                     lineterm="", n=1))
+    for line in diff[:MAX_DIFF_LINES]:
+        print("  " + line[:200])
+    if len(diff) > MAX_DIFF_LINES:
+        print(f"  ... {len(diff) - MAX_DIFF_LINES} more diff lines")
+
+
+def write_tree(skill: str, tree: dict[str, bytes], removed: list[str]) -> None:
+    dest = DEST_ROOT / skill
+    for rel, data in tree.items():
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    for rel in removed:
+        (dest / rel).unlink()
+    for d in sorted((p for p in dest.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+        if d.name in EXCLUDE_DIRS:
+            shutil.rmtree(d)
+        elif not any(d.iterdir()):
+            d.rmdir()
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="show what would change (default)")
+    mode.add_argument("--apply", action="store_true", help="copy and re-apply the repo-only edits")
+    mode.add_argument("--check", action="store_true", help="warnings only; always exits 0")
+    ap.add_argument("--source", type=Path, default=DEFAULT_SOURCE,
+                    help="personal skills folder (default: ~/.claude/skills)")
+    args = ap.parse_args()
+
+    missing = [s for s in SKILLS if not (args.source / s / "SKILL.md").is_file()]
+    if missing:
+        msg = f"no personal version of {', '.join(missing)} under {args.source}"
+        if args.check:
+            print(f"personal-skills: {msg} — skipped (expected on any PC but the owner's, and in CI)")
+            return 0
+        print(f"sync-personal-skills: {msg}", file=sys.stderr)
+        return 2
+
+    problems: list[str] = []
+    plans = {}
+    for skill in SKILLS:
+        tree = expected_tree(args.source, skill, problems)
+        plans[skill] = (tree, *compare(skill, tree))
+
+    total = sum(len(a) + len(c) + len(r) for _, a, c, r in plans.values())
+    for skill, (_, added, changed, removed) in plans.items():
+        print(f"{skill}: {len(added)} added, {len(changed)} changed, {len(removed)} removed")
+
+    if args.check:
+        if total:
+            print(f"WARNING: {total} file(s) of the repository copies differ from the personal "
+                  f"versions on this PC — run scripts/sync-personal-skills.py to see them")
+        for p in problems:
+            print(f"WARNING: {p}")
+        if not total and not problems:
+            print("personal-skills: repository copies match the personal versions")
+        return 0
+
+    if problems:
+        for p in problems:
+            print(f"ERROR: {p}", file=sys.stderr)
+        return 1
+
+    if not args.apply:
+        shown = 0
+        for skill, (tree, added, changed, removed) in plans.items():
+            for rel in changed + added + removed:
+                if shown == MAX_DIFFS:
+                    break
+                show_diff(skill, rel, tree if rel not in removed else {})
+                shown += 1
+        print(f"\ndry run: {total} file(s) would change; rerun with --apply to copy")
+        return 0
+
+    for skill, (tree, added, changed, removed) in plans.items():
+        write_tree(skill, tree, removed)
+    print(f"applied: {total} file(s) changed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

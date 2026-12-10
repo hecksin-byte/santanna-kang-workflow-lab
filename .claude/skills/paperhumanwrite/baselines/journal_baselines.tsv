@@ -1,0 +1,492 @@
+unit	group	status	metric	n	n_html	p25	median	p75	median_ci_lo	median_ci_hi
+AEPP	agfood	primary	sent_mean	32	32	25.15	26.64	29.36	25.64	27.71
+AEPP	agfood	primary	sent_median	32	32	23.00	24.50	26.00	23.75	25.00
+AEPP	agfood	primary	sent_sd	32	32	11.14	13.54	14.82	11.77	14.39
+AEPP	agfood	primary	sent_cv	32	32	0.44	0.50	0.53	0.46	0.52
+AEPP	agfood	primary	long>35_pct	32	32	15.02	19.15	25.90	17.08	23.74
+AEPP	agfood	primary	short<12_pct	32	32	5.14	6.48	8.22	5.62	7.79
+AEPP	agfood	primary	we/our/us	32	32	3.57	7.37	14.38	4.60	13.11
+AEPP	agfood	primary	I/my	32	32	0.00	0.00	0.23	0.00	0.13
+AEPP	agfood	primary	passive	32	32	7.52	9.41	11.92	7.91	10.45
+AEPP	agfood	primary	hedge	32	32	3.76	5.12	8.04	4.19	7.13
+AEPP	agfood	primary	ing_clause	32	32	0.23	0.47	0.76	0.30	0.58
+AEPP	agfood	primary	ing_any	32	32	1.29	1.78	2.36	1.36	2.31
+AEPP	agfood	primary	copula_avoid	32	32	0.00	0.15	0.25	0.00	0.21
+AEPP	agfood	primary	llm_words	32	32	0.00	0.00	0.21	0.00	0.19
+AEPP	agfood	primary	common_words	32	32	3.36	3.88	4.37	3.43	4.12
+AEPP	agfood	primary	throat_clear	32	32	0.00	0.00	0.15	0.00	0.00
+AEPP	agfood	primary	not_only	32	32	0.00	0.00	0.18	0.00	0.14
+AEPP	agfood	primary	comma_not	32	32	0.00	0.00	0.03	0.00	0.00
+AEPP	agfood	primary	not_but	32	32	0.00	0.00	0.29	0.00	0.19
+AEPP	agfood	primary	rather_than	32	32	0.00	0.00	0.34	0.00	0.22
+AEPP	agfood	primary	colon	32	32	1.15	1.72	2.73	1.31	2.37
+AEPP	agfood	primary	semicolon	32	32	2.88	4.56	6.01	2.98	5.02
+AEPP	agfood	primary	dash	32	32	1.17	1.94	3.20	1.29	2.60
+AEPP	agfood	primary	parenthesis	32	32	16.40	19.60	22.81	17.52	21.83
+AEPP	agfood	primary	citation	32	32	4.93	6.30	8.25	5.36	7.14
+AEPP	agfood	primary	para_words_median	32	32	101.62	111.50	133.00	104.00	120.50
+AEPP	agfood	primary	para_1_2_sent_pct	32	32	11.68	18.26	25.70	14.63	24.40
+AEPP	agfood	primary	connective_open_pct	32	32	4.81	8.27	11.25	6.03	10.20
+AEPP	agfood	primary	moreover_type_open_pct	32	32	0.90	1.45	3.11	0.99	2.27
+AEPP	agfood	primary	it_is_open_pct	32	32	0.00	0.48	0.93	0.38	0.66
+AEPP	agfood	primary	this_open_pct	32	32	4.05	5.68	8.20	5.03	7.05
+AEPP	agfood	primary	we_open_pct	32	32	1.10	2.94	6.33	1.72	5.59
+AEPP	agfood	primary	intro_share_pct	32	32	10.59	14.33	17.20	12.05	16.77
+AJAE	agfood	primary	sent_mean	31	31	24.52	27.57	28.83	25.97	28.31
+AJAE	agfood	primary	sent_median	31	31	22.75	25.00	26.00	23.00	26.00
+AJAE	agfood	primary	sent_sd	31	31	12.08	13.18	15.91	12.36	15.61
+AJAE	agfood	primary	sent_cv	31	31	0.47	0.50	0.56	0.47	0.54
+AJAE	agfood	primary	long>35_pct	31	31	14.76	20.69	25.31	18.65	24.16
+AJAE	agfood	primary	short<12_pct	31	31	5.07	7.77	9.73	5.59	9.38
+AJAE	agfood	primary	we/our/us	31	31	10.83	13.23	17.11	12.22	15.33
+AJAE	agfood	primary	I/my	31	31	0.00	0.00	0.12	0.00	0.00
+AJAE	agfood	primary	passive	31	31	8.35	9.49	10.58	8.42	10.32
+AJAE	agfood	primary	hedge	31	31	4.10	5.19	6.61	4.60	6.06
+AJAE	agfood	primary	ing_clause	31	31	0.27	0.44	0.57	0.30	0.52
+AJAE	agfood	primary	ing_any	31	31	0.75	1.29	2.00	0.89	1.76
+AJAE	agfood	primary	copula_avoid	31	31	0.00	0.12	0.18	0.00	0.14
+AJAE	agfood	primary	llm_words	31	31	0.00	0.00	0.00	0.00	0.00
+AJAE	agfood	primary	common_words	31	31	2.85	3.85	4.92	3.27	4.84
+AJAE	agfood	primary	throat_clear	31	31	0.00	0.00	0.09	0.00	0.00
+AJAE	agfood	primary	not_only	31	31	0.00	0.10	0.20	0.00	0.14
+AJAE	agfood	primary	comma_not	31	31	0.00	0.00	0.00	0.00	0.00
+AJAE	agfood	primary	not_but	31	31	0.00	0.17	0.23	0.12	0.20
+AJAE	agfood	primary	rather_than	31	31	0.00	0.13	0.32	0.00	0.23
+AJAE	agfood	primary	colon	31	31	1.34	2.06	2.56	1.59	2.38
+AJAE	agfood	primary	semicolon	31	31	2.02	3.20	4.08	2.64	3.43
+AJAE	agfood	primary	dash	31	31	0.69	1.58	2.59	0.78	2.17
+AJAE	agfood	primary	parenthesis	31	31	14.14	18.17	22.04	16.25	20.25
+AJAE	agfood	primary	citation	31	31	3.38	4.64	5.57	4.00	5.20
+AJAE	agfood	primary	para_words_median	31	31	98.50	116.50	127.75	102.50	123.00
+AJAE	agfood	primary	para_1_2_sent_pct	31	31	11.41	22.67	26.60	15.52	22.97
+AJAE	agfood	primary	connective_open_pct	31	31	4.81	6.32	9.60	5.37	8.02
+AJAE	agfood	primary	moreover_type_open_pct	31	31	0.54	1.12	2.03	0.79	1.60
+AJAE	agfood	primary	it_is_open_pct	31	31	0.00	0.48	0.79	0.00	0.60
+AJAE	agfood	primary	this_open_pct	31	31	4.48	6.05	8.64	4.98	7.89
+AJAE	agfood	primary	we_open_pct	31	31	5.00	7.08	9.94	5.69	9.66
+AJAE	agfood	primary	intro_share_pct	31	31	11.84	14.61	16.86	12.62	15.98
+AJARE	agfood	primary	sent_mean	31	31	24.02	25.44	27.48	24.20	26.92
+AJARE	agfood	primary	sent_median	31	31	22.00	23.00	25.50	22.00	24.00
+AJARE	agfood	primary	sent_sd	31	31	11.38	12.41	13.78	11.66	13.49
+AJARE	agfood	primary	sent_cv	31	31	0.45	0.47	0.51	0.46	0.50
+AJARE	agfood	primary	long>35_pct	31	31	13.77	18.18	21.58	14.44	21.15
+AJARE	agfood	primary	short<12_pct	31	31	6.32	8.18	10.14	6.67	9.22
+AJARE	agfood	primary	we/our/us	31	31	3.97	6.20	9.69	4.45	8.45
+AJARE	agfood	primary	I/my	31	31	0.00	0.00	0.15	0.00	0.00
+AJARE	agfood	primary	passive	31	31	9.82	13.26	16.02	10.60	14.49
+AJARE	agfood	primary	hedge	31	31	2.81	4.19	6.28	3.37	5.95
+AJARE	agfood	primary	ing_clause	31	31	0.29	0.47	0.82	0.35	0.74
+AJARE	agfood	primary	ing_any	31	31	1.21	2.04	2.37	1.50	2.22
+AJARE	agfood	primary	copula_avoid	31	31	0.00	0.00	0.17	0.00	0.00
+AJARE	agfood	primary	llm_words	31	31	0.00	0.00	0.00	0.00	0.00
+AJARE	agfood	primary	common_words	31	31	2.48	3.87	5.99	2.57	5.04
+AJARE	agfood	primary	throat_clear	31	31	0.00	0.00	0.07	0.00	0.00
+AJARE	agfood	primary	not_only	31	31	0.00	0.00	0.22	0.00	0.19
+AJARE	agfood	primary	comma_not	31	31	0.00	0.00	0.00	0.00	0.00
+AJARE	agfood	primary	not_but	31	31	0.00	0.15	0.23	0.00	0.21
+AJARE	agfood	primary	rather_than	31	31	0.00	0.16	0.25	0.00	0.18
+AJARE	agfood	primary	colon	31	31	0.57	1.07	1.82	0.80	1.60
+AJARE	agfood	primary	semicolon	31	31	2.82	4.18	5.98	3.33	5.12
+AJARE	agfood	primary	dash	31	31	0.98	1.86	3.25	1.08	2.57
+AJARE	agfood	primary	parenthesis	31	31	17.04	20.10	23.07	18.47	22.25
+AJARE	agfood	primary	citation	31	31	4.00	5.66	7.83	4.51	7.37
+AJARE	agfood	primary	para_words_median	31	31	92.50	102.00	123.25	98.00	115.00
+AJARE	agfood	primary	para_1_2_sent_pct	31	31	14.66	19.70	29.36	18.67	23.81
+AJARE	agfood	primary	connective_open_pct	31	31	5.79	7.69	11.52	6.36	9.45
+AJARE	agfood	primary	moreover_type_open_pct	31	31	0.48	0.98	2.12	0.65	1.61
+AJARE	agfood	primary	it_is_open_pct	31	31	0.39	0.71	1.48	0.48	1.05
+AJARE	agfood	primary	this_open_pct	31	31	5.54	6.99	8.33	6.19	7.74
+AJARE	agfood	primary	we_open_pct	31	31	1.61	3.15	6.08	1.76	4.24
+AJARE	agfood	primary	intro_share_pct	31	31	9.83	13.09	17.82	11.00	15.45
+AgEcon	agfood	primary	sent_mean	35	33	23.65	25.33	29.39	24.48	28.03
+AgEcon	agfood	primary	sent_median	35	33	22.00	23.00	27.00	22.00	26.00
+AgEcon	agfood	primary	sent_sd	35	33	11.36	13.19	15.90	11.48	15.08
+AgEcon	agfood	primary	sent_cv	35	33	0.45	0.51	0.55	0.48	0.53
+AgEcon	agfood	primary	long>35_pct	35	33	12.22	18.08	25.89	14.34	24.02
+AgEcon	agfood	primary	short<12_pct	35	33	4.93	7.28	10.91	6.64	9.74
+AgEcon	agfood	primary	we/our/us	35	33	3.62	7.99	11.41	5.17	9.97
+AgEcon	agfood	primary	I/my	35	33	0.00	0.00	0.00	0.00	0.00
+AgEcon	agfood	primary	passive	35	33	9.14	10.73	13.77	9.59	13.19
+AgEcon	agfood	primary	hedge	35	33	3.70	5.23	6.11	4.79	5.58
+AgEcon	agfood	primary	ing_clause	35	33	0.19	0.47	0.73	0.22	0.69
+AgEcon	agfood	primary	ing_any	35	33	1.18	1.94	2.46	1.36	2.39
+AgEcon	agfood	primary	copula_avoid	35	33	0.00	0.11	0.20	0.00	0.17
+AgEcon	agfood	primary	llm_words	35	33	0.00	0.00	0.16	0.00	0.00
+AgEcon	agfood	primary	common_words	35	33	2.33	3.39	4.23	2.71	3.81
+AgEcon	agfood	primary	throat_clear	35	33	0.00	0.00	0.00	0.00	0.00
+AgEcon	agfood	primary	not_only	35	33	0.00	0.15	0.20	0.00	0.18
+AgEcon	agfood	primary	comma_not	35	33	0.00	0.00	0.15	0.00	0.14
+AgEcon	agfood	primary	not_but	35	33	0.00	0.17	0.27	0.14	0.22
+AgEcon	agfood	primary	rather_than	35	33	0.00	0.16	0.54	0.00	0.39
+AgEcon	agfood	primary	colon	35	33	0.64	1.20	1.77	0.73	1.57
+AgEcon	agfood	primary	semicolon	35	33	3.06	3.98	5.79	3.21	4.97
+AgEcon	agfood	primary	dash	35	33	1.02	2.04	3.22	1.20	2.80
+AgEcon	agfood	primary	parenthesis	35	33	15.75	18.51	20.53	16.58	20.17
+AgEcon	agfood	primary	citation	35	33	4.02	5.95	6.95	4.47	6.35
+AgEcon	agfood	primary	para_words_median	33	33	92.00	106.00	123.00	96.00	117.00
+AgEcon	agfood	primary	para_1_2_sent_pct	33	33	16.13	23.64	34.78	16.98	32.65
+AgEcon	agfood	primary	connective_open_pct	35	33	5.28	6.92	9.93	5.65	9.09
+AgEcon	agfood	primary	moreover_type_open_pct	35	33	0.47	1.06	1.94	0.59	1.74
+AgEcon	agfood	primary	it_is_open_pct	35	33	0.00	0.50	1.00	0.39	0.77
+AgEcon	agfood	primary	this_open_pct	35	33	6.43	7.69	10.92	7.16	9.66
+AgEcon	agfood	primary	we_open_pct	35	33	1.14	2.65	7.22	1.92	6.00
+AgEcon	agfood	primary	intro_share_pct	35	33	11.74	16.05	18.56	14.49	17.95
+CJAE	agfood	provisional (field band is primary)	sent_mean	19	18	24.98	26.24	26.95	25.06	26.88
+CJAE	agfood	provisional (field band is primary)	sent_median	19	18	23.00	24.00	25.00	23.00	25.00
+CJAE	agfood	provisional (field band is primary)	sent_sd	19	18	11.46	12.89	13.94	11.50	13.72
+CJAE	agfood	provisional (field band is primary)	sent_cv	19	18	0.45	0.50	0.54	0.46	0.54
+CJAE	agfood	provisional (field band is primary)	long>35_pct	19	18	15.21	16.90	20.61	15.50	20.51
+CJAE	agfood	provisional (field band is primary)	short<12_pct	19	18	5.56	7.35	9.82	5.70	9.69
+CJAE	agfood	provisional (field band is primary)	we/our/us	19	18	3.01	5.17	9.16	3.31	9.09
+CJAE	agfood	provisional (field band is primary)	I/my	19	18	0.00	0.00	0.00	0.00	0.00
+CJAE	agfood	provisional (field band is primary)	passive	19	18	10.84	13.75	15.19	11.51	14.52
+CJAE	agfood	provisional (field band is primary)	hedge	19	18	2.64	4.77	7.72	2.78	7.63
+CJAE	agfood	provisional (field band is primary)	ing_clause	19	18	0.29	0.59	0.93	0.30	0.86
+CJAE	agfood	provisional (field band is primary)	ing_any	19	18	0.96	1.45	2.46	1.19	2.60
+CJAE	agfood	provisional (field band is primary)	copula_avoid	19	18	0.00	0.10	0.16	0.00	0.16
+CJAE	agfood	provisional (field band is primary)	llm_words	19	18	0.00	0.00	0.24	0.00	0.24
+CJAE	agfood	provisional (field band is primary)	common_words	19	18	2.39	3.31	4.83	2.39	4.76
+CJAE	agfood	provisional (field band is primary)	throat_clear	19	18	0.00	0.00	0.11	0.00	0.09
+CJAE	agfood	provisional (field band is primary)	not_only	19	18	0.00	0.00	0.14	0.00	0.09
+CJAE	agfood	provisional (field band is primary)	comma_not	19	18	0.00	0.00	0.00	0.00	0.00
+CJAE	agfood	provisional (field band is primary)	not_but	19	18	0.00	0.09	0.21	0.00	0.19
+CJAE	agfood	provisional (field band is primary)	rather_than	19	18	0.00	0.00	0.29	0.00	0.29
+CJAE	agfood	provisional (field band is primary)	colon	19	18	0.49	1.32	1.87	0.59	1.87
+CJAE	agfood	provisional (field band is primary)	semicolon	19	18	1.57	2.37	4.51	1.61	4.23
+CJAE	agfood	provisional (field band is primary)	dash	19	18	0.70	1.42	1.96	0.73	1.88
+CJAE	agfood	provisional (field band is primary)	parenthesis	19	18	13.85	16.73	17.98	13.98	17.76
+CJAE	agfood	provisional (field band is primary)	citation	19	18	2.60	4.31	6.13	2.74	6.03
+CJAE	agfood	provisional (field band is primary)	para_words_median	18	18	101.62	111.75	132.62	101.75	131.25
+CJAE	agfood	provisional (field band is primary)	para_1_2_sent_pct	18	18	10.64	22.25	28.73	13.08	28.57
+CJAE	agfood	provisional (field band is primary)	connective_open_pct	19	18	5.75	7.25	9.83	5.77	9.69
+CJAE	agfood	provisional (field band is primary)	moreover_type_open_pct	19	18	0.39	0.62	1.40	0.40	1.28
+CJAE	agfood	provisional (field band is primary)	it_is_open_pct	19	18	0.13	0.62	0.99	0.26	0.94
+CJAE	agfood	provisional (field band is primary)	this_open_pct	19	18	7.18	8.27	9.72	7.56	9.54
+CJAE	agfood	provisional (field band is primary)	we_open_pct	19	18	0.73	2.76	5.27	0.94	4.66
+CJAE	agfood	provisional (field band is primary)	intro_share_pct	19	18	12.10	16.25	20.39	12.19	20.08
+ERAE	agfood	primary	sent_mean	35	31	24.27	26.11	28.56	24.71	27.41
+ERAE	agfood	primary	sent_median	35	31	22.00	24.00	26.00	22.00	26.00
+ERAE	agfood	primary	sent_sd	35	31	11.10	13.13	14.41	11.52	13.96
+ERAE	agfood	primary	sent_cv	35	31	0.44	0.47	0.52	0.45	0.50
+ERAE	agfood	primary	long>35_pct	35	31	14.96	19.14	23.68	16.67	22.03
+ERAE	agfood	primary	short<12_pct	35	31	5.18	7.56	9.71	6.52	8.70
+ERAE	agfood	primary	we/our/us	35	31	6.93	10.47	14.30	8.16	13.49
+ERAE	agfood	primary	I/my	35	31	0.00	0.00	0.00	0.00	0.00
+ERAE	agfood	primary	passive	35	31	8.53	10.73	14.12	9.49	13.08
+ERAE	agfood	primary	hedge	35	31	3.24	4.38	6.48	3.85	5.66
+ERAE	agfood	primary	ing_clause	35	31	0.28	0.48	0.68	0.34	0.56
+ERAE	agfood	primary	ing_any	35	31	0.94	1.49	1.87	1.06	1.75
+ERAE	agfood	primary	copula_avoid	35	31	0.00	0.12	0.17	0.00	0.15
+ERAE	agfood	primary	llm_words	35	31	0.00	0.00	0.13	0.00	0.07
+ERAE	agfood	primary	common_words	35	31	2.89	3.60	5.27	3.13	4.90
+ERAE	agfood	primary	throat_clear	35	31	0.00	0.00	0.10	0.00	0.00
+ERAE	agfood	primary	not_only	35	31	0.00	0.11	0.31	0.00	0.14
+ERAE	agfood	primary	comma_not	35	31	0.00	0.00	0.00	0.00	0.00
+ERAE	agfood	primary	not_but	35	31	0.00	0.14	0.27	0.10	0.18
+ERAE	agfood	primary	rather_than	35	31	0.00	0.14	0.29	0.00	0.21
+ERAE	agfood	primary	colon	35	31	0.48	0.96	1.81	0.85	1.64
+ERAE	agfood	primary	semicolon	35	31	3.51	4.05	5.35	3.66	4.97
+ERAE	agfood	primary	dash	35	31	0.61	1.19	2.02	0.85	1.92
+ERAE	agfood	primary	parenthesis	35	31	17.26	20.37	23.96	17.76	22.34
+ERAE	agfood	primary	citation	35	31	4.10	5.18	7.48	4.71	6.54
+ERAE	agfood	primary	para_words_median	31	31	102.00	119.00	141.50	110.00	134.00
+ERAE	agfood	primary	para_1_2_sent_pct	31	31	8.29	13.89	19.83	10.20	17.14
+ERAE	agfood	primary	connective_open_pct	35	31	5.98	9.30	13.47	6.49	11.72
+ERAE	agfood	primary	moreover_type_open_pct	35	31	0.69	1.68	3.60	1.10	3.09
+ERAE	agfood	primary	it_is_open_pct	35	31	0.00	0.39	1.01	0.17	0.67
+ERAE	agfood	primary	this_open_pct	35	31	6.51	8.00	9.77	7.20	8.88
+ERAE	agfood	primary	we_open_pct	35	31	1.83	5.69	9.05	2.81	8.67
+ERAE	agfood	primary	intro_share_pct	35	31	12.12	15.12	19.14	13.50	17.55
+FoodPol	agfood	provisional (field band is primary)	sent_mean	20	19	24.08	27.12	29.63	24.42	29.55
+FoodPol	agfood	provisional (field band is primary)	sent_median	20	19	21.00	24.00	27.00	21.50	26.50
+FoodPol	agfood	provisional (field band is primary)	sent_sd	20	19	13.08	14.17	15.79	13.19	15.54
+FoodPol	agfood	provisional (field band is primary)	sent_cv	20	19	0.48	0.52	0.57	0.48	0.55
+FoodPol	agfood	provisional (field band is primary)	long>35_pct	20	19	14.22	20.49	27.16	14.55	25.76
+FoodPol	agfood	provisional (field band is primary)	short<12_pct	20	19	6.28	9.07	11.77	6.47	11.40
+FoodPol	agfood	provisional (field band is primary)	we/our/us	20	19	4.51	7.98	11.26	5.60	10.48
+FoodPol	agfood	provisional (field band is primary)	I/my	20	19	0.00	0.00	0.03	0.00	0.00
+FoodPol	agfood	provisional (field band is primary)	passive	20	19	10.37	11.87	14.71	10.68	14.03
+FoodPol	agfood	provisional (field band is primary)	hedge	20	19	3.71	5.58	9.04	3.78	8.80
+FoodPol	agfood	provisional (field band is primary)	ing_clause	20	19	0.11	0.37	0.95	0.16	0.92
+FoodPol	agfood	provisional (field band is primary)	ing_any	20	19	1.13	1.58	2.20	1.24	2.11
+FoodPol	agfood	provisional (field band is primary)	copula_avoid	20	19	0.00	0.11	0.38	0.00	0.27
+FoodPol	agfood	provisional (field band is primary)	llm_words	20	19	0.00	0.00	0.13	0.00	0.12
+FoodPol	agfood	provisional (field band is primary)	common_words	20	19	2.58	3.89	4.54	2.64	4.50
+FoodPol	agfood	provisional (field band is primary)	throat_clear	20	19	0.00	0.00	0.12	0.00	0.06
+FoodPol	agfood	provisional (field band is primary)	not_only	20	19	0.00	0.12	0.26	0.00	0.21
+FoodPol	agfood	provisional (field band is primary)	comma_not	20	19	0.00	0.00	0.00	0.00	0.00
+FoodPol	agfood	provisional (field band is primary)	not_but	20	19	0.00	0.06	0.14	0.00	0.14
+FoodPol	agfood	provisional (field band is primary)	rather_than	20	19	0.12	0.23	0.36	0.12	0.33
+FoodPol	agfood	provisional (field band is primary)	colon	20	19	1.42	2.26	2.88	1.46	2.84
+FoodPol	agfood	provisional (field band is primary)	semicolon	20	19	1.26	2.22	3.69	1.29	3.58
+FoodPol	agfood	provisional (field band is primary)	dash	20	19	1.14	1.80	2.65	1.28	2.27
+FoodPol	agfood	provisional (field band is primary)	parenthesis	20	19	16.15	19.63	21.43	16.43	21.11
+FoodPol	agfood	provisional (field band is primary)	citation	20	19	4.82	6.35	7.11	4.89	7.06
+FoodPol	agfood	provisional (field band is primary)	para_words_median	19	19	135.00	141.50	158.75	137.00	150.50
+FoodPol	agfood	provisional (field band is primary)	para_1_2_sent_pct	19	19	4.63	10.35	12.76	5.00	12.20
+FoodPol	agfood	provisional (field band is primary)	connective_open_pct	20	19	6.82	9.75	11.81	7.20	11.65
+FoodPol	agfood	provisional (field band is primary)	moreover_type_open_pct	20	19	1.58	2.08	2.54	1.70	2.50
+FoodPol	agfood	provisional (field band is primary)	it_is_open_pct	20	19	0.33	0.42	0.81	0.36	0.75
+FoodPol	agfood	provisional (field band is primary)	this_open_pct	20	19	5.39	6.89	8.41	5.61	8.10
+FoodPol	agfood	provisional (field band is primary)	we_open_pct	20	19	1.11	4.53	6.44	1.40	6.39
+FoodPol	agfood	provisional (field band is primary)	intro_share_pct	20	19	11.39	13.94	18.26	11.99	17.19
+JAgE	agfood	primary	sent_mean	30	29	24.94	26.68	28.71	25.26	28.14
+JAgE	agfood	primary	sent_median	30	29	23.00	24.00	26.38	23.50	26.00
+JAgE	agfood	primary	sent_sd	30	29	11.78	13.04	15.04	11.90	14.56
+JAgE	agfood	primary	sent_cv	30	29	0.44	0.48	0.55	0.46	0.55
+JAgE	agfood	primary	long>35_pct	30	29	16.43	18.68	24.96	16.81	22.35
+JAgE	agfood	primary	short<12_pct	30	29	5.15	6.94	10.44	5.52	9.41
+JAgE	agfood	primary	we/our/us	30	29	6.49	8.91	11.43	7.15	10.76
+JAgE	agfood	primary	I/my	30	29	0.00	0.00	0.00	0.00	0.00
+JAgE	agfood	primary	passive	30	29	10.85	12.69	14.53	11.83	14.31
+JAgE	agfood	primary	hedge	30	29	2.64	4.36	6.04	3.31	5.67
+JAgE	agfood	primary	ing_clause	30	29	0.32	0.57	0.79	0.39	0.68
+JAgE	agfood	primary	ing_any	30	29	1.24	1.68	2.44	1.35	1.93
+JAgE	agfood	primary	copula_avoid	30	29	0.00	0.00	0.17	0.00	0.00
+JAgE	agfood	primary	llm_words	30	29	0.00	0.00	0.10	0.00	0.00
+JAgE	agfood	primary	common_words	30	29	2.66	3.28	5.02	3.00	4.10
+JAgE	agfood	primary	throat_clear	30	29	0.00	0.00	0.00	0.00	0.00
+JAgE	agfood	primary	not_only	30	29	0.00	0.00	0.20	0.00	0.16
+JAgE	agfood	primary	comma_not	30	29	0.00	0.00	0.00	0.00	0.00
+JAgE	agfood	primary	not_but	30	29	0.00	0.00	0.21	0.00	0.17
+JAgE	agfood	primary	rather_than	30	29	0.00	0.19	0.39	0.00	0.35
+JAgE	agfood	primary	colon	30	29	0.76	1.23	1.99	0.85	1.75
+JAgE	agfood	primary	semicolon	30	29	2.55	4.17	7.57	2.85	6.88
+JAgE	agfood	primary	dash	30	29	0.84	1.66	2.88	1.16	2.27
+JAgE	agfood	primary	parenthesis	30	29	15.87	19.16	23.25	16.34	21.21
+JAgE	agfood	primary	citation	30	29	4.36	6.58	8.39	4.65	7.71
+JAgE	agfood	primary	para_words_median	29	29	98.00	115.50	123.50	102.00	120.00
+JAgE	agfood	primary	para_1_2_sent_pct	29	29	15.79	20.00	28.57	17.50	25.00
+JAgE	agfood	primary	connective_open_pct	30	29	6.71	9.19	11.96	7.32	11.29
+JAgE	agfood	primary	moreover_type_open_pct	30	29	0.69	1.23	2.41	0.91	1.82
+JAgE	agfood	primary	it_is_open_pct	30	29	0.47	0.81	1.33	0.51	1.26
+JAgE	agfood	primary	this_open_pct	30	29	5.46	7.28	8.46	6.18	7.99
+JAgE	agfood	primary	we_open_pct	30	29	2.80	5.02	6.65	3.39	6.19
+JAgE	agfood	primary	intro_share_pct	30	29	12.70	15.39	20.64	13.26	19.54
+JDE	dev	primary	sent_mean	25	17	24.76	28.07	31.83	26.52	29.54
+JDE	dev	primary	sent_median	25	17	22.00	25.00	27.00	23.00	26.00
+JDE	dev	primary	sent_sd	25	17	13.59	14.88	18.16	13.76	17.94
+JDE	dev	primary	sent_cv	25	17	0.51	0.56	0.62	0.52	0.62
+JDE	dev	primary	long>35_pct	25	17	13.79	22.50	29.96	21.05	28.00
+JDE	dev	primary	short<12_pct	25	17	6.71	8.49	10.35	7.80	10.18
+JDE	dev	primary	we/our/us	25	17	0.61	8.56	16.27	0.87	13.95
+JDE	dev	primary	I/my	25	17	0.00	0.17	3.25	0.00	1.04
+JDE	dev	primary	passive	25	17	7.88	9.44	11.40	8.06	11.28
+JDE	dev	primary	hedge	25	17	3.67	5.43	7.24	3.69	6.73
+JDE	dev	primary	ing_clause	25	17	0.20	0.47	0.66	0.26	0.58
+JDE	dev	primary	ing_any	25	17	1.07	1.77	2.50	1.21	2.08
+JDE	dev	primary	copula_avoid	25	17	0.00	0.11	0.20	0.00	0.18
+JDE	dev	primary	llm_words	25	17	0.00	0.11	0.20	0.00	0.16
+JDE	dev	primary	common_words	25	17	3.11	3.80	4.95	3.16	4.63
+JDE	dev	primary	throat_clear	25	17	0.00	0.00	0.09	0.00	0.08
+JDE	dev	primary	not_only	25	17	0.00	0.09	0.20	0.00	0.16
+JDE	dev	primary	comma_not	25	17	0.00	0.00	0.09	0.00	0.08
+JDE	dev	primary	not_but	25	17	0.00	0.10	0.12	0.08	0.12
+JDE	dev	primary	rather_than	25	17	0.11	0.30	0.47	0.17	0.47
+JDE	dev	primary	colon	25	17	1.66	2.15	2.86	1.72	2.75
+JDE	dev	primary	semicolon	25	17	1.26	2.63	3.71	1.64	3.53
+JDE	dev	primary	dash	25	17	0.75	1.29	3.03	0.77	2.83
+JDE	dev	primary	parenthesis	25	17	12.45	15.07	18.57	13.07	18.30
+JDE	dev	primary	citation	25	17	2.89	3.94	5.03	3.02	4.70
+JDE	dev	provisional (field band is primary)	para_words_median	17	17	111.00	128.50	143.00	111.00	143.00
+JDE	dev	provisional (field band is primary)	para_1_2_sent_pct	17	17	8.00	12.31	21.05	8.00	21.05
+JDE	dev	primary	connective_open_pct	25	17	5.87	7.64	9.82	6.19	9.76
+JDE	dev	primary	moreover_type_open_pct	25	17	0.76	1.66	2.38	0.84	2.30
+JDE	dev	primary	it_is_open_pct	25	17	0.00	0.44	0.86	0.26	0.83
+JDE	dev	primary	this_open_pct	25	17	4.68	5.56	7.65	4.85	7.58
+JDE	dev	primary	we_open_pct	25	17	0.00	5.80	9.47	0.00	7.22
+JDE	dev	primary	intro_share_pct	25	17	11.49	16.09	19.98	13.67	19.62
+WD	dev	primary	sent_mean	29	24	25.60	27.88	30.84	26.13	28.93
+WD	dev	primary	sent_median	29	24	23.00	25.00	28.00	24.00	26.00
+WD	dev	primary	sent_sd	29	24	14.47	15.16	17.09	14.63	16.90
+WD	dev	primary	sent_cv	29	24	0.49	0.55	0.60	0.53	0.57
+WD	dev	primary	long>35_pct	29	24	17.06	21.17	30.74	18.50	27.06
+WD	dev	primary	short<12_pct	29	24	6.07	7.74	10.76	6.36	9.52
+WD	dev	primary	we/our/us	29	24	5.33	8.35	10.87	6.80	9.98
+WD	dev	primary	I/my	29	24	0.00	0.00	0.41	0.00	0.24
+WD	dev	primary	passive	29	24	9.15	11.10	11.70	9.83	11.49
+WD	dev	primary	hedge	29	24	3.25	4.92	6.85	3.50	5.81
+WD	dev	primary	ing_clause	29	24	0.16	0.48	0.85	0.28	0.71
+WD	dev	primary	ing_any	29	24	1.27	1.63	2.41	1.40	2.09
+WD	dev	primary	copula_avoid	29	24	0.00	0.10	0.14	0.00	0.11
+WD	dev	primary	llm_words	29	24	0.00	0.12	0.19	0.08	0.16
+WD	dev	primary	common_words	29	24	2.60	4.01	4.53	3.10	4.35
+WD	dev	primary	throat_clear	29	24	0.00	0.00	0.10	0.00	0.10
+WD	dev	primary	not_only	29	24	0.09	0.18	0.28	0.10	0.23
+WD	dev	primary	comma_not	29	24	0.00	0.00	0.00	0.00	0.00
+WD	dev	primary	not_but	29	24	0.10	0.20	0.32	0.12	0.30
+WD	dev	primary	rather_than	29	24	0.00	0.18	0.35	0.00	0.28
+WD	dev	primary	colon	29	24	2.00	2.36	3.31	2.00	2.67
+WD	dev	primary	semicolon	29	24	0.97	1.42	2.47	1.14	2.18
+WD	dev	primary	dash	29	24	0.87	2.22	3.15	1.10	2.75
+WD	dev	primary	parenthesis	29	24	14.19	17.88	21.66	15.85	21.19
+WD	dev	primary	citation	29	24	3.72	4.96	7.80	4.33	6.85
+WD	dev	provisional (field band is primary)	para_words_median	24	24	121.75	132.75	145.62	126.00	145.50
+WD	dev	provisional (field band is primary)	para_1_2_sent_pct	24	24	6.77	11.36	21.22	6.90	18.07
+WD	dev	primary	connective_open_pct	29	24	5.19	6.15	9.34	5.36	8.53
+WD	dev	primary	moreover_type_open_pct	29	24	0.45	0.78	1.65	0.56	1.15
+WD	dev	primary	it_is_open_pct	29	24	0.30	0.59	1.00	0.35	0.85
+WD	dev	primary	this_open_pct	29	24	4.96	6.28	6.97	5.25	6.93
+WD	dev	primary	we_open_pct	29	24	1.62	4.44	6.67	1.81	6.53
+WD	dev	primary	intro_share_pct	29	24	9.92	13.19	16.25	10.98	14.63
+EnEcon	energy	provisional (field band is primary)	sent_mean	12	3	24.41	25.80	29.39	24.08	29.83
+EnEcon	energy	provisional (field band is primary)	sent_median	12	3	21.75	22.75	26.00	21.50	26.00
+EnEcon	energy	provisional (field band is primary)	sent_sd	12	3	14.19	16.06	18.39	14.03	18.70
+EnEcon	energy	provisional (field band is primary)	sent_cv	12	3	0.56	0.62	0.64	0.55	0.65
+EnEcon	energy	provisional (field band is primary)	long>35_pct	12	3	15.83	16.61	24.38	15.66	24.72
+EnEcon	energy	provisional (field band is primary)	short<12_pct	12	3	8.69	10.62	14.74	8.41	15.60
+EnEcon	energy	provisional (field band is primary)	we/our/us	12	3	4.71	13.22	14.73	4.40	14.67
+EnEcon	energy	provisional (field band is primary)	I/my	12	3	0.00	0.00	0.32	0.00	0.35
+EnEcon	energy	provisional (field band is primary)	passive	12	3	9.19	10.39	15.65	8.81	16.84
+EnEcon	energy	provisional (field band is primary)	hedge	12	3	2.53	3.46	4.56	2.38	4.82
+EnEcon	energy	provisional (field band is primary)	ing_clause	12	3	0.27	0.32	0.43	0.26	0.44
+EnEcon	energy	provisional (field band is primary)	ing_any	12	3	0.80	1.11	1.78	0.80	2.03
+EnEcon	energy	provisional (field band is primary)	copula_avoid	12	3	0.00	0.14	0.21	0.00	0.21
+EnEcon	energy	provisional (field band is primary)	llm_words	12	3	0.00	0.00	0.13	0.00	0.13
+EnEcon	energy	provisional (field band is primary)	common_words	12	3	2.11	3.21	4.08	2.06	4.10
+EnEcon	energy	provisional (field band is primary)	throat_clear	12	3	0.00	0.05	0.31	0.00	0.34
+EnEcon	energy	provisional (field band is primary)	not_only	12	3	0.07	0.15	0.23	0.05	0.24
+EnEcon	energy	provisional (field band is primary)	comma_not	12	3	0.00	0.00	0.00	0.00	0.00
+EnEcon	energy	provisional (field band is primary)	not_but	12	3	0.15	0.21	0.32	0.15	0.35
+EnEcon	energy	provisional (field band is primary)	rather_than	12	3	0.00	0.11	0.43	0.00	0.48
+EnEcon	energy	provisional (field band is primary)	colon	12	3	2.70	3.62	5.36	2.48	5.41
+EnEcon	energy	provisional (field band is primary)	semicolon	12	3	1.06	1.51	2.91	0.97	3.19
+EnEcon	energy	provisional (field band is primary)	dash	12	3	0.20	0.64	2.54	0.20	2.88
+EnEcon	energy	provisional (field band is primary)	parenthesis	12	3	17.32	22.62	26.29	16.78	28.09
+EnEcon	energy	provisional (field band is primary)	citation	12	3	3.56	4.77	7.13	3.40	7.73
+EnEcon	energy	provisional (field band is primary)	connective_open_pct	12	3	7.61	8.87	9.83	7.23	9.93
+EnEcon	energy	provisional (field band is primary)	moreover_type_open_pct	12	3	1.50	1.81	2.12	1.39	2.21
+EnEcon	energy	provisional (field band is primary)	it_is_open_pct	12	3	0.38	0.49	0.99	0.37	1.12
+EnEcon	energy	provisional (field band is primary)	this_open_pct	12	3	4.80	7.52	10.52	4.78	10.62
+EnEcon	energy	provisional (field band is primary)	we_open_pct	12	3	3.40	7.49	8.05	3.08	8.11
+EnEcon	energy	provisional (field band is primary)	intro_share_pct	12	3	2.70	10.24	20.28	1.80	21.57
+ERE	envres	primary	sent_mean	32	30	23.64	26.68	28.89	24.18	27.84
+ERE	envres	primary	sent_median	32	30	21.00	24.50	26.25	22.00	25.50
+ERE	envres	primary	sent_sd	32	30	11.99	13.45	15.68	12.30	15.01
+ERE	envres	primary	sent_cv	32	30	0.47	0.52	0.56	0.49	0.53
+ERE	envres	primary	long>35_pct	32	30	13.14	19.66	28.00	14.98	22.45
+ERE	envres	primary	short<12_pct	32	30	6.12	7.72	10.93	6.62	9.28
+ERE	envres	primary	we/our/us	32	30	6.67	9.83	13.92	7.30	12.02
+ERE	envres	primary	I/my	32	30	0.00	0.00	0.17	0.00	0.00
+ERE	envres	primary	passive	32	30	9.98	11.19	13.05	10.69	12.21
+ERE	envres	primary	hedge	32	30	3.32	4.92	7.01	3.81	5.51
+ERE	envres	primary	ing_clause	32	30	0.14	0.26	0.60	0.19	0.51
+ERE	envres	primary	ing_any	32	30	0.99	1.22	1.69	1.03	1.60
+ERE	envres	primary	copula_avoid	32	30	0.00	0.04	0.17	0.00	0.13
+ERE	envres	primary	llm_words	32	30	0.00	0.00	0.14	0.00	0.12
+ERE	envres	primary	common_words	32	30	1.75	2.25	4.81	1.80	3.64
+ERE	envres	primary	throat_clear	32	30	0.00	0.00	0.00	0.00	0.00
+ERE	envres	primary	not_only	32	30	0.00	0.00	0.24	0.00	0.17
+ERE	envres	primary	comma_not	32	30	0.00	0.00	0.00	0.00	0.00
+ERE	envres	primary	not_but	32	30	0.00	0.13	0.21	0.00	0.18
+ERE	envres	primary	rather_than	32	30	0.00	0.14	0.35	0.05	0.27
+ERE	envres	primary	colon	32	30	0.98	1.99	2.56	1.34	2.24
+ERE	envres	primary	semicolon	32	30	1.68	3.61	5.20	1.80	4.26
+ERE	envres	primary	dash	32	30	0.52	1.26	2.16	0.70	1.95
+ERE	envres	primary	parenthesis	32	30	12.74	15.87	19.92	13.48	18.83
+ERE	envres	primary	citation	32	30	3.17	4.15	5.64	3.55	5.13
+ERE	envres	primary	para_words_median	30	30	78.62	102.00	120.88	88.50	116.00
+ERE	envres	primary	para_1_2_sent_pct	30	30	15.53	29.47	38.85	21.82	35.07
+ERE	envres	primary	connective_open_pct	32	30	5.76	8.22	11.90	6.35	10.14
+ERE	envres	primary	moreover_type_open_pct	32	30	0.61	0.98	1.73	0.67	1.45
+ERE	envres	primary	it_is_open_pct	32	30	0.17	0.48	0.87	0.33	0.75
+ERE	envres	primary	this_open_pct	32	30	5.53	7.24	9.09	5.95	8.75
+ERE	envres	primary	we_open_pct	32	30	2.64	4.63	7.03	3.45	6.47
+ERE	envres	primary	intro_share_pct	32	30	11.60	16.86	21.94	13.09	18.93
+JAERE	envres	provisional (field band is primary)	sent_mean	12	9	25.75	27.55	29.41	25.66	29.70
+JAERE	envres	provisional (field band is primary)	sent_median	12	9	23.00	24.00	26.25	23.00	26.50
+JAERE	envres	provisional (field band is primary)	sent_sd	12	9	14.18	14.76	15.56	14.02	15.57
+JAERE	envres	provisional (field band is primary)	sent_cv	12	9	0.49	0.53	0.57	0.49	0.58
+JAERE	envres	provisional (field band is primary)	long>35_pct	12	9	19.11	23.62	25.90	18.53	26.34
+JAERE	envres	provisional (field band is primary)	short<12_pct	12	9	3.77	8.23	10.62	3.76	10.63
+JAERE	envres	provisional (field band is primary)	we/our/us	12	9	11.68	13.61	19.61	10.49	20.10
+JAERE	envres	provisional (field band is primary)	I/my	12	9	0.00	0.00	0.55	0.00	0.48
+JAERE	envres	provisional (field band is primary)	passive	12	9	6.96	8.02	11.39	6.94	11.45
+JAERE	envres	provisional (field band is primary)	hedge	12	9	4.89	6.05	7.49	4.60	7.66
+JAERE	envres	provisional (field band is primary)	ing_clause	12	9	0.24	0.56	0.96	0.24	0.97
+JAERE	envres	provisional (field band is primary)	ing_any	12	9	1.38	1.84	2.23	1.33	2.27
+JAERE	envres	provisional (field band is primary)	copula_avoid	12	9	0.00	0.00	0.12	0.00	0.13
+JAERE	envres	provisional (field band is primary)	llm_words	12	9	0.00	0.00	0.00	0.00	0.00
+JAERE	envres	provisional (field band is primary)	common_words	12	9	3.19	4.98	7.50	2.90	7.51
+JAERE	envres	provisional (field band is primary)	throat_clear	12	9	0.00	0.00	0.11	0.00	0.12
+JAERE	envres	provisional (field band is primary)	not_only	12	9	0.00	0.04	0.18	0.00	0.20
+JAERE	envres	provisional (field band is primary)	comma_not	12	9	0.00	0.11	0.14	0.00	0.14
+JAERE	envres	provisional (field band is primary)	not_but	12	9	0.00	0.11	0.23	0.00	0.24
+JAERE	envres	provisional (field band is primary)	rather_than	12	9	0.00	0.13	0.47	0.00	0.49
+JAERE	envres	provisional (field band is primary)	colon	12	9	0.88	1.44	2.03	0.81	2.10
+JAERE	envres	provisional (field band is primary)	semicolon	12	9	1.62	2.37	2.83	1.59	3.15
+JAERE	envres	provisional (field band is primary)	dash	12	9	1.78	2.04	2.70	1.64	2.75
+JAERE	envres	provisional (field band is primary)	parenthesis	12	9	13.51	18.40	19.66	12.82	19.72
+JAERE	envres	provisional (field band is primary)	citation	12	9	3.29	4.51	5.13	3.23	5.23
+JAERE	envres	provisional (field band is primary)	connective_open_pct	12	9	3.87	6.42	12.49	3.81	12.67
+JAERE	envres	provisional (field band is primary)	moreover_type_open_pct	12	9	1.01	2.10	2.91	0.94	3.19
+JAERE	envres	provisional (field band is primary)	it_is_open_pct	12	9	0.24	0.44	0.72	0.16	0.72
+JAERE	envres	provisional (field band is primary)	this_open_pct	12	9	4.50	6.96	8.65	4.48	8.91
+JAERE	envres	provisional (field band is primary)	we_open_pct	12	9	4.89	6.79	9.44	4.43	9.80
+JAERE	envres	provisional (field band is primary)	intro_share_pct	12	9	7.56	15.33	22.69	7.44	22.84
+JEEM	envres	primary	sent_mean	29	24	25.52	26.68	28.10	25.97	28.02
+JEEM	envres	primary	sent_median	29	24	23.00	24.00	25.00	23.00	25.00
+JEEM	envres	primary	sent_sd	29	24	13.42	14.59	16.64	13.88	15.95
+JEEM	envres	primary	sent_cv	29	24	0.52	0.57	0.58	0.53	0.58
+JEEM	envres	primary	long>35_pct	29	24	17.99	20.92	22.95	18.12	21.53
+JEEM	envres	primary	short<12_pct	29	24	7.25	9.01	10.97	8.00	9.59
+JEEM	envres	primary	we/our/us	29	24	11.18	14.83	18.12	12.21	16.03
+JEEM	envres	primary	I/my	29	24	0.00	0.00	0.10	0.00	0.00
+JEEM	envres	primary	passive	29	24	8.02	9.00	11.14	8.29	10.24
+JEEM	envres	primary	hedge	29	24	3.60	4.60	5.31	3.77	5.09
+JEEM	envres	primary	ing_clause	29	24	0.00	0.33	0.51	0.09	0.41
+JEEM	envres	primary	ing_any	29	24	0.87	1.24	1.82	0.91	1.56
+JEEM	envres	primary	copula_avoid	29	24	0.00	0.10	0.21	0.09	0.20
+JEEM	envres	primary	llm_words	29	24	0.00	0.00	0.10	0.00	0.10
+JEEM	envres	primary	common_words	29	24	1.36	3.59	4.74	1.74	4.15
+JEEM	envres	primary	throat_clear	29	24	0.00	0.00	0.10	0.00	0.10
+JEEM	envres	primary	not_only	29	24	0.00	0.00	0.14	0.00	0.12
+JEEM	envres	primary	comma_not	29	24	0.00	0.00	0.00	0.00	0.00
+JEEM	envres	primary	not_but	29	24	0.00	0.09	0.17	0.00	0.15
+JEEM	envres	primary	rather_than	29	24	0.00	0.12	0.28	0.00	0.21
+JEEM	envres	primary	colon	29	24	1.15	2.33	2.85	1.65	2.75
+JEEM	envres	primary	semicolon	29	24	1.38	1.93	2.47	1.57	2.46
+JEEM	envres	primary	dash	29	24	0.52	1.15	1.69	0.72	1.45
+JEEM	envres	primary	parenthesis	29	24	15.42	19.31	21.03	17.05	20.64
+JEEM	envres	primary	citation	29	24	3.00	3.98	5.50	3.31	5.13
+JEEM	envres	provisional (field band is primary)	para_words_median	24	24	111.75	123.00	136.75	113.00	135.00
+JEEM	envres	provisional (field band is primary)	para_1_2_sent_pct	24	24	9.43	14.42	21.50	11.55	19.68
+JEEM	envres	primary	connective_open_pct	29	24	7.03	10.00	12.83	8.06	12.47
+JEEM	envres	primary	moreover_type_open_pct	29	24	0.84	1.68	2.85	0.95	2.22
+JEEM	envres	primary	it_is_open_pct	29	24	0.24	0.51	1.16	0.29	0.84
+JEEM	envres	primary	this_open_pct	29	24	5.37	6.65	8.46	5.67	8.09
+JEEM	envres	primary	we_open_pct	29	24	4.93	7.52	8.94	5.28	7.94
+JEEM	envres	primary	intro_share_pct	29	24	12.42	15.79	21.33	14.30	19.70
+LandEcon	envres	primary	sent_mean	30	26	26.39	27.44	29.59	26.59	29.10
+LandEcon	envres	primary	sent_median	30	26	23.00	25.00	27.00	24.00	26.50
+LandEcon	envres	primary	sent_sd	30	26	12.37	13.82	15.03	12.76	14.86
+LandEcon	envres	primary	sent_cv	30	26	0.46	0.49	0.54	0.47	0.53
+LandEcon	envres	primary	long>35_pct	30	26	18.12	22.35	27.11	19.52	24.73
+LandEcon	envres	primary	short<12_pct	30	26	4.63	6.55	8.31	4.78	8.03
+LandEcon	envres	primary	we/our/us	30	26	7.46	10.49	15.21	7.88	14.11
+LandEcon	envres	primary	I/my	30	26	0.00	0.00	0.19	0.00	0.07
+LandEcon	envres	primary	passive	30	26	9.85	11.25	14.05	10.32	12.88
+LandEcon	envres	primary	hedge	30	26	4.23	5.31	6.75	4.42	6.37
+LandEcon	envres	primary	ing_clause	30	26	0.26	0.56	0.77	0.38	0.72
+LandEcon	envres	primary	ing_any	30	26	1.21	1.65	2.45	1.34	2.37
+LandEcon	envres	primary	copula_avoid	30	26	0.00	0.05	0.14	0.00	0.12
+LandEcon	envres	primary	llm_words	30	26	0.00	0.00	0.07	0.00	0.00
+LandEcon	envres	primary	common_words	30	26	3.12	3.80	5.34	3.27	4.62
+LandEcon	envres	primary	throat_clear	30	26	0.00	0.00	0.00	0.00	0.00
+LandEcon	envres	primary	not_only	30	26	0.00	0.00	0.11	0.00	0.00
+LandEcon	envres	primary	comma_not	30	26	0.00	0.00	0.00	0.00	0.00
+LandEcon	envres	primary	not_but	30	26	0.00	0.04	0.16	0.00	0.13
+LandEcon	envres	primary	rather_than	30	26	0.00	0.20	0.37	0.12	0.30
+LandEcon	envres	primary	colon	30	26	0.87	1.12	2.02	0.88	1.65
+LandEcon	envres	primary	semicolon	30	26	2.19	3.65	4.56	2.51	4.31
+LandEcon	envres	primary	dash	30	26	0.32	0.77	1.68	0.41	1.35
+LandEcon	envres	primary	parenthesis	30	26	12.66	16.45	20.76	13.47	20.25
+LandEcon	envres	primary	citation	30	26	4.46	5.82	7.42	4.73	7.01
+LandEcon	envres	primary	para_words_median	26	26	112.25	120.00	136.25	114.75	132.50
+LandEcon	envres	primary	para_1_2_sent_pct	26	26	8.21	14.16	22.81	10.53	20.93
+LandEcon	envres	primary	connective_open_pct	30	26	4.38	7.63	9.47	5.64	8.39
+LandEcon	envres	primary	moreover_type_open_pct	30	26	0.37	1.17	2.31	0.52	2.11
+LandEcon	envres	primary	it_is_open_pct	30	26	0.05	0.38	1.11	0.28	0.74
+LandEcon	envres	primary	this_open_pct	30	26	5.89	7.63	10.49	6.83	9.03
+LandEcon	envres	primary	we_open_pct	30	26	3.70	5.78	8.39	4.41	7.54
+LandEcon	envres	primary	intro_share_pct	30	26	10.21	15.56	19.14	11.81	17.97

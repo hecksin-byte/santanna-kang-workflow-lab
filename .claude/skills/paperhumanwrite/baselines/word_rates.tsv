@@ -1,0 +1,53 @@
+word	share_of_articles_pct	mean_per10k	p90_per10k	class
+tapestry	0.2	0.002	0.000	rare (<5%)
+invaluable	0.3	0.009	0.000	rare (<5%)
+meticulous	0.8	0.008	0.000	rare (<5%)
+seamless	0.8	0.013	0.000	rare (<5%)
+pave the way	0.9	0.012	0.000	rare (<5%)
+delve	1.3	0.014	0.000	rare (<5%)
+unveil	1.3	0.020	0.000	rare (<5%)
+showcase	1.6	0.030	0.000	rare (<5%)
+intricate	1.6	0.020	0.000	rare (<5%)
+multifaceted	2.0	0.038	0.000	rare (<5%)
+garner	2.4	0.048	0.000	rare (<5%)
+elucidate	2.8	0.039	0.000	rare (<5%)
+pivotal	3.0	0.075	0.000	rare (<5%)
+bolster	3.1	0.094	0.000	rare (<5%)
+harness	3.2	0.074	0.000	rare (<5%)
+realm	4.0	0.082	0.000	rare (<5%)
+fostering	4.6	0.076	0.000	rare (<5%)
+interplay	6.1	0.113	0.000	uncommon (5-20%)
+noteworthy	6.5	0.104	0.000	uncommon (5-20%)
+underscore	7.6	0.130	0.000	uncommon (5-20%)
+nuanced	9.4	0.150	0.000	uncommon (5-20%)
+shed light	9.4	0.142	0.000	uncommon (5-20%)
+vital	9.8	0.216	0.000	uncommon (5-20%)
+leverage	11.9	0.345	1.042	uncommon (5-20%)
+utilize	15.2	0.424	1.454	uncommon (5-20%)
+landscape	16.0	1.267	1.573	uncommon (5-20%)
+notable	16.0	0.279	1.227	uncommon (5-20%)
+align	19.6	0.536	1.819	uncommon (5-20%)
+notably	21.1	0.421	1.593	common (>=20%): do not flag on sight
+valuable	21.7	0.446	1.577	common (>=20%): do not flag on sight
+emphasize	25.1	0.593	1.903	common (>=20%): do not flag on sight
+novel	26.0	0.733	2.090	common (>=20%): do not flag on sight
+comprehensive	28.6	0.730	2.102	common (>=20%): do not flag on sight
+additionally	32.4	0.931	2.992	common (>=20%): do not flag on sight
+enhance	32.6	1.086	2.916	common (>=20%): do not flag on sight
+insights	32.8	0.853	2.733	common (>=20%): do not flag on sight
+facilitate	33.4	0.848	2.691	common (>=20%): do not flag on sight
+importantly	33.6	0.705	2.285	common (>=20%): do not flag on sight
+crucial	35.8	0.949	3.012	common (>=20%): do not flag on sight
+in the context of	35.9	0.889	2.775	common (>=20%): do not flag on sight
+essential	41.6	1.203	3.265	common (>=20%): do not flag on sight
+critical	42.5	1.395	4.120	common (>=20%): do not flag on sight
+furthermore	49.0	1.868	5.630	common (>=20%): do not flag on sight
+highlight	52.6	1.804	4.913	common (>=20%): do not flag on sight
+moreover	56.9	2.338	6.627	common (>=20%): do not flag on sight
+robust	61.6	3.381	9.419	common (>=20%): do not flag on sight
+key	74.1	3.649	9.089	common (>=20%): do not flag on sight
+overall	74.7	3.688	8.865	common (>=20%): do not flag on sight
+therefore	84.3	5.541	12.666	common (>=20%): do not flag on sight
+thus	86.8	7.483	16.937	common (>=20%): do not flag on sight
+potential	89.2	7.709	16.483	common (>=20%): do not flag on sight
+however	99.0	11.880	20.817	common (>=20%): do not flag on sight
