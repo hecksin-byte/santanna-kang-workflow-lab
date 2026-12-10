@@ -296,7 +296,7 @@ rows). Header — the nine columns of [`/data-analysis`](../skills/data-analysis
 | Date | Commit | Script:line | Outcome | Specification | Sample | Status | Why | Estimate | Spec ID | Results seen |
 ```
 
-- `Spec ID` is `<paper>:<table>:<n>` (e.g. `rice:T2:3`), one per table column; `Results seen` is
+- `Spec ID` is `<paper>:<table>:<n>` (e.g. `my-paper:T2:3`), one per table column; `Results seen` is
   `before` or `after`.
 - Before a specification runs, append its row with Status `approved` and an empty Estimate.
   `Commit` is HEAD at approval, followed by `+ blob <value>` when the approved script is not yet
@@ -323,7 +323,7 @@ rows). Header — the nine columns of [`/data-analysis`](../skills/data-analysis
   `cleared`) with an empty `Spec ID` or with no earlier `approved` row for its `Spec ID`, and
   rejects a `cleared` row with no earlier `kept` row.
 - A question-version change of the memo also gets a row: `Outcome` `RQ memo`, Status
-  `recorded`, `Spec ID` `<paper>:RQ:Q<n>` (the new question version, e.g. `rice:RQ:Q2`), and its
+  `recorded`, `Spec ID` `<paper>:RQ:Q<n>` (the new question version, e.g. `my-paper:RQ:Q2`), and its
   `Results seen` mark; the memo's version table names that `Spec ID`.
 - If the ledger already exists with the nine-column header, leave its rows as they are and append
   a new table section with the eleven-column header; new rows go there.
