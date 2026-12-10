@@ -1,6 +1,7 @@
 ---
 name: paperhumanwrite
-description: Final voice and AI-style pass on an English journal paper before submission - calibrated to the target journal's pre-2023 articles and the author's own papers, two-tier authorship (claim sentences stay the author's unless the author asks), two external reviewers in rounds, and an AI-use log for the journal's disclosure. Only when the user types /paperhumanwrite.
+description: "투고 전에 영어 학술지 논문의 목소리와 AI 문체를 마지막으로 다듬습니다. 대상 학술지의 2023년 이전 논문과 저자 본인의 논문에 맞춰 보정하고, 저자 권한을 두 층으로 나눕니다(주장 문장은 저자가 요청하지 않으면 저자의 문장으로 둡니다). 외부 검토자 2명이 라운드로 검토하고, 학술지 공개(disclosure)용 AI 사용 기록을 남깁니다. 사용자가 /paperhumanwrite를 입력할 때만 씁니다."
+when_to_use: Final voice and AI-style pass on an English journal paper before submission - calibrated to the target journal's pre-2023 articles and the author's own papers, two-tier authorship (claim sentences stay the author's unless the author asks), two external reviewers in rounds, and an AI-use log for the journal's disclosure. Only when the user types /paperhumanwrite.
 disable-model-invocation: true
 argument-hint: <manuscript (.tex/.qmd/.md/.docx)> <target journal> [author's earlier papers]
 ---

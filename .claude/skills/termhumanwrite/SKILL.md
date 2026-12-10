@@ -1,6 +1,7 @@
 ---
 name: termhumanwrite
-description: Final AI-style and content pass on a finished term paper - GPT Astra (xhigh) and Gemini Neon (xhigh) review in rounds, Claude merges, and the edits go into the submission file without touching the layout. Only when the user types /termhumanwrite.
+description: "완성된 기말 보고서의 AI 문체와 내용을 마지막으로 다듬습니다. GPT Astra(xhigh)와 Gemini Neon(xhigh)이 라운드로 검토하고, Claude가 의견을 합치며, 수정은 레이아웃을 건드리지 않고 제출 파일에 반영합니다. 사용자가 /termhumanwrite를 입력할 때만 씁니다."
+when_to_use: Final AI-style and content pass on a finished term paper - GPT Astra (xhigh) and Gemini Neon (xhigh) review in rounds, Claude merges, and the edits go into the submission file without touching the layout. Only when the user types /termhumanwrite.
 disable-model-invocation: true
 argument-hint: <submission file (.hwp/.hwpx/.tex/.docx)> [page limit] [notes]
 ---

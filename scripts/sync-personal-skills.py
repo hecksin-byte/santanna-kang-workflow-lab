@@ -21,9 +21,14 @@ Repo-only edits, re-applied on every --apply:
     folders on the owner's PC and are replaced with project-relative wording,
     and the "Samples:" sentence (research folders and private artifact links)
     is cut from its line;
-  - termhumanwrite/SKILL.md and paperhumanwrite/SKILL.md: the one line that
-    gives the reviewer commands on the owner's PC (the "- Neon: " line and the
-    "Reviewer commands (owner's PC): " line) is replaced with generic wording.
+  - termhumanwrite/SKILL.md: the reviewer-command lines and the process checks
+    that need the owner's model bridges ("- Astra: ", "- Within 1 minute, ...",
+    "- Attach files by putting ...") are replaced with generic wording and the
+    "- Neon: " line is dropped; the three lines that describe the owner's own
+    term paper (origin, factual-fix and earlier-decision examples) are replaced
+    with generic examples;
+  - paperhumanwrite/SKILL.md: the "Reviewer commands (owner's PC): " line is
+    replaced with generic wording.
 --apply refuses to write a copy that would still hold a drive path (D:/,
 C:/Users/...) or a claude.ai/artifact/ link; check-repo-hygiene.py rejects the
 same patterns in the committed copy.
@@ -64,10 +69,32 @@ LINE_EDITS = {
         ),
     },
     ("termhumanwrite", "SKILL.md"): {
-        "- Neon: ": (
-            "- Second reviewer: this repository does not ship the owner's mailbox bridge to "
-            "Gemini Neon. Use any second independent model you can call, with the same brief, "
-            "in parallel with the first."
+        # The owner's term paper: the copy keeps the rule and drops the paper's content.
+        "Built from the user's requests in the 2026-12-01 session on ": (
+            "Built from the user's requests in the 2026-12-01 session on a course term paper "
+            "(user decision 2026-12-01). Use it on a term paper that is already written and only "
+            "needs its final content and style pass. For journal papers use the sibling "
+            "`/paperhumanwrite`, which keeps claim sentences author-first, calibrates to the "
+            "target journal and logs AI use for disclosure."
+        ),
+        "- Fix factual problems found along the way ": (
+            "- Fix factual problems found along the way (for example an attribute list that "
+            "wrongly includes a variable the design excludes, a causal overclaim drawn from a "
+            "cross-section, an undefined acronym)."
+        ),
+        "- Keep the user's earlier decisions even if a reviewer proposes otherwise.": (
+            "- Keep the user's earlier decisions even if a reviewer proposes otherwise. Example: "
+            "the order of reasons the user chose for a hypothesis."
+        ),
+        # Reviewer commands and process checks that need the owner's model bridges.
+        "- Astra: ": (
+            "- This repository does not ship the owner's bridges to GPT Astra and Gemini Neon. "
+            "Use two independent models you can call, with the same brief, in parallel."
+        ),
+        "- Within 1 minute, check that both ": "- Within 1 minute, check that both started.",
+        "- Attach files by putting ": (
+            "- Attach the PDF and a text dump of the submission copy. Do not attach unrelated "
+            "private data."
         ),
     },
     ("paperhumanwrite", "SKILL.md"): {
@@ -82,6 +109,8 @@ LINE_EDITS = {
 # Text cut from the one line that holds its label, from the label to the end of that line.
 LABEL_CUTS = {
     ("paper-flow-map", "SKILL.md"): ("Samples: ",),
+    # The second owner-only reviewer command; the "- Astra: " line above covers both.
+    ("termhumanwrite", "SKILL.md"): ("- Neon: ",),
 }
 # Machine paths and private links; check-repo-hygiene.py holds the same pattern.
 LEAK = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]|claude\.ai/artifact/|/(?:home|Users)/[^/\s`'\"]+/")

@@ -1,6 +1,7 @@
 ---
 name: paper-flow-map
-description: In a session that writes a paper, research plan or term paper, or runs that paper's analysis code (R, Stata, Python), build or update the "paper flow map" artifact - one page with plain-language notes on each chapter and section and a record of the code actually run. Use when the user says "흐름 지도 만들어줘", "논문 흐름 정리해줘", "어떤 분석을 했는지 아티팩트로 보여줘", "흐름 지도 갱신해줘", or calls /paper-flow-map. Not for code work unrelated to a paper or for answering a single question.
+description: "논문의 장·절 흐름과 실제로 돌린 코드를 한 페이지 아티팩트로 정리합니다."
+when_to_use: In a session that writes a paper, research plan or term paper, or runs that paper's analysis code (R, Stata, Python), build or update the "paper flow map" artifact - one page with plain-language notes on each chapter and section and a record of the code actually run. Use when the user says "흐름 지도 만들어줘", "논문 흐름 정리해줘", "어떤 분석을 했는지 아티팩트로 보여줘", "흐름 지도 갱신해줘", or calls /paper-flow-map. Not for code work unrelated to a paper or for answering a single question.
 ---
 
 # Paper flow map
