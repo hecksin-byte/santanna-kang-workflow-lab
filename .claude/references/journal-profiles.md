@@ -7,7 +7,7 @@ Calibration data for the `/review-paper --peer [journal]` simulated peer-review 
 
 **How this file is used.** The `editor` agent reads this file before each `--peer` run, picks the requested `[journal]`, and uses its Referee-pool weights + Typical concerns to select two referees with different dispositions and to seed their pet-peeve priors.
 
-**Customizing for your field.** This file ships **eight profiles**: five econ (AER, QJE, JPE, ECMA, ReStud) and three political science (APSR, AJPS, JOP). To use `--peer` for another field (finance, biology, CS, etc.), copy `templates/journal-profile-template.md` into a new section below, fill in the schema, and reference it by the short name you define. See the [Field adaptation](#field-adaptation) section at the bottom.
+**Customizing for your field.** This file ships **nine profiles**: five econ (AER, QJE, JPE, ECMA, ReStud), one agricultural economics (AJAE) and three political science (APSR, AJPS, JOP). To use `--peer` for another field (finance, biology, CS, etc.), copy `templates/journal-profile-template.md` into a new section below, fill in the schema, and reference it by the short name you define. See the [Field adaptation](#field-adaptation) section at the bottom.
 
 ---
 
@@ -312,9 +312,62 @@ Three flagship general-interest political-science journals. The `paper_type` tax
 
 ---
 
+## Agricultural and Resource Economics
+
+Profiles in this section are built from each journal's official pages; the source URL and the date checked are in the profile. Lines marked *assumption* are the drafter's judgment, not official text. The AJAE profile was added after the owner approved the draft on 2026-12-14. Word, exhibit and disclosure rules for the other target journals are in [`field-journal-requirements.md`](field-journal-requirements.md).
+
+### American Journal of Agricultural Economics (AJAE)
+
+**Short name:** `AJAE`
+
+**Focus.** Creative and scholarly work on the economics of agriculture and food, natural resources and the environment, and rural and community development throughout the world; papers should show originality and innovation in analysis, method or application, and problems pertinent to research and extension and interdisciplinary work with a significant economic component are equally encouraged (About AJAE, official). Not for papers without a significant economic component (inferred from the same text).
+
+**Bar.** Desk rules first: main text at most 10,000 words including footnotes, at most 12 tables and figures combined, the first page holding only the title and abstract, no identifying information or acknowledgments anywhere — "or the manuscript will be withdrawn from consideration without review" (author guidelines, official). Acceptance about 11% (2019; secondary source, not official).
+
+**Formal rules (official pages, checked 2026-12-14).** https://onlinelibrary.wiley.com/page/journal/14678276/homepage/author-guidelines
+- Length: main text at most 10,000 words, footnotes and endnotes included; title page, abstract, references, tables and figures, and appendices excluded. Non-compliant manuscripts are withdrawn without review.
+- Tables and figures: at most 12 combined in the main manuscript; more go to appendices attached at the end.
+- Abstract, keywords, JEL: first page holds only the title and the abstract; no cap on the initial-submission page (the 2020 final checklist gives 250 words, up to 10 keywords and JEL codes — agent-read, not re-checked).
+- Language variant: none stated.
+- Review: no identifying information anywhere (title page, headers, appendices, survey images); no acknowledgments.
+- Data and code: data, readme and code at acceptance under the Policy on Data and Documentation; the cover letter states the ability to share them permanently; raise proprietary or confidential data with the editor at first submission.
+- Cover letter and title page: pre-publication compliance; conflicts of interest; IRB approval and any deception; data and code sharing; main-text word count and table-and-figure count.
+- AI disclosure: Wiley policy (see field-journal-requirements.md); nothing AJAE-specific on these pages.
+- Format check: `python3 scripts/check-submission-format.py paper/main.tex --max-words 10000 --count text,footnotes --max-exhibits 12 --anonymous`
+
+**Domain-referee adjustments.** *(assumption — no official page gives weights)*
+- Contribution 30 → 30 (unchanged)
+- Lit positioning 25 → 25 (unchanged)
+- Substance 20 → 20 (unchanged)
+- External validity 15 → 15 (unchanged; the journal welcomes work "throughout the world")
+- Fit 10 → 10 (unchanged; scope is the economics of agriculture, food, resources, environment and rural development)
+
+**Methods-referee adjustments.** *(assumption)*
+- Replication 5 → 10 (data, documentation and code are expected at acceptance under the Policy on Data and Documentation, official; the cover letter must state the ability to share them, official)
+- No method-specific adjustment (meta-governance: no causal-method prescription without a dated owner sign-off)
+
+**Typical concerns.** *(assumption — framed from the official text, not quotes from referees)*
+- "What is original here: the analysis, the method, or the application?"
+- "Does the paper have a significant economic component, and does it speak to readers beyond one commodity or region?"
+- "Are the data sources indicated clearly in the article?" (official requirement)
+- "For an experiment or survey by the authors: are the instructions or instrument attached, without identifying the authors?" (official requirement)
+- "Can the data and code be shared permanently for replication, and if not, was this raised with the editor at first submission?" (official policy)
+
+**Referee-pool weights.** *(assumption)*
+- CREDIBILITY: 0.25
+- POLICY: 0.20
+- MEASUREMENT: 0.20
+- STRUCTURAL: 0.15
+- THEORY: 0.05
+- SKEPTIC: 0.15
+
+**Table format override.** None specific on the initial-submission page; tables and figures count toward the limit of 12, and extra tables and figures go to appendices attached to the end of the manuscript (official).
+
+---
+
 ## Field adaptation
 
-Five of the eight profiles above are econ; three are political science. The **pipeline is field-agnostic** — nothing in `editor.md`, `domain-referee.md`, or `methods-referee.md` hard-codes economics. What varies by field is the journal profile.
+Five of the nine profiles above are general econ, one is agricultural economics, and three are political science. The **pipeline is field-agnostic** — nothing in `editor.md`, `domain-referee.md`, or `methods-referee.md` hard-codes economics. What varies by field is the journal profile.
 
 **To adapt for a different field:**
 
