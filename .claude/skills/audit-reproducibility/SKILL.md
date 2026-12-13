@@ -171,6 +171,15 @@ Phase 4 compared the claim to the code. This phase compares the claim's displays
    - **UNCHECKED** — the claim declares no `appears_in` list. Reported, non-blocking; the fix is to declare the displays.
 4. **Report which side moved, not which side is right.** Name the artifact whose value differs from the rest, and when it was last touched; the author decides whether the deck is stale or the paper is. Do not hand-edit one display to match its sibling — re-derive both from the output the claim points at ([`replication-protocol.md` → Anti-patterns](../../rules/replication-protocol.md#anti-patterns)).
 
+### Phase 4d: Specification-description check (lab decision 2026-12-14)
+
+Matching numbers cannot show that the manuscript describes the specification the code ran. For each main specification, a fresh-context reader (a named `Agent` call, not a conversation fork) compares three things: the manuscript's description (sample filters, period, unit of observation, variable construction, fixed effects, weights, clustering, functional form), the approved spec card where the paper has one ([`staged-analysis.md`](../../rules/staged-analysis.md)), and the code with the options it printed at run time (Stage 4 prints them). Give it those three and nothing else: not the audit's Phase 4 results, not the author's summary.
+
+- Report each mismatch with the three sources side by side. It goes back to the author, who decides which side changes; this phase never edits the manuscript or the code.
+- It prescribes no estimator, diagnostic or tuning choice, and it does not judge whether the specification is right ([`meta-governance.md`](../../rules/meta-governance.md)).
+- Before the first use on a paper, run it once on a planted mismatch (the text names one clustering level, the code uses another) and record whether it was flagged. A check that misses the planted case is not relied on.
+- Data-use terms apply: the reader gets code and text, never row-level data.
+
 ### Phase 5: Report
 
 Write `quality_reports/reproducibility_audit_[manuscript-name].md`:
@@ -325,7 +334,7 @@ See [`.claude/rules/replication-protocol.md`](../../rules/replication-protocol.m
 ## What this skill does NOT do
 
 - **Re-run your analysis.** The skill compares CURRENT outputs against manuscript claims. If the outputs are stale, re-run your pipeline first (the pre-flight phase will warn).
-- **Catch wrong specifications.** A regression that compiles cleanly and produces a reproducible `-1.632` is reproducible. Whether `-1.632` is the RIGHT estimand is a `review-paper` / domain-reviewer question.
+- **Catch wrong specifications.** A regression that compiles cleanly and produces a reproducible `-1.632` is reproducible. Whether `-1.632` is the RIGHT estimand is a `review-paper` / domain-reviewer question. (Phase 4d checks only that the text describes what the code ran.)
 - **Check external package versions.** The `sessionInfo.txt` capture lets a reviewer see the env; pinning versions is on the user (via `renv.lock` or a `DESCRIPTION` file).
 
 ## Long batch reruns: use the Monitor tool (Apr 2026)

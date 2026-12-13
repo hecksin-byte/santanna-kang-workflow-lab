@@ -68,10 +68,13 @@ DRAFT_PATTERNS = [
 # artifact link inside them is an error (owner decision 2026-11-29): the copies are shared, and
 # the sync script's repo-only edits exist to take such text out. The check is scoped to these
 # copies because template-owned files legitimately show example paths.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite"}
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX"}
 # Same pattern as LEAK in sync-personal-skills.py: a drive path (D:/, C:/Users/..., also with
 # backslashes), a home folder (/home/<name>/, /Users/<name>/), or a claude.ai artifact link.
-LEAK = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]|claude\.ai/artifact/|/(?:home|Users)/[^/\s`'\"]+/")
+# A letter after a backslash is a regex escape (\d:\d), not a drive, and C:\Windows is the
+# generic SystemRoot fallback in the CCC runner.
+LEAK = re.compile(r"(?<![A-Za-z0-9\\])[A-Za-z]:[/\\](?![/\\]*Windows\b)|claude\.ai/artifact/"
+                  r"|/(?:home|Users)/[^/\s`'\"]+/")
 
 # Directories that hold superseded work must explain themselves.
 ARCHIVE_DIRS = ["explorations", "master_supporting_docs"]

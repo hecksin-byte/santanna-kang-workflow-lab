@@ -23,12 +23,13 @@ Draft the four statements journals now require (or strongly expect) at submissio
 ### Phase 1 — Resolve the journal's actual policy
 
 1. If a journal short-name is given, read its profile in [`journal-profiles.md`](../../references/journal-profiles.md) (top-5 econ + AEA-imprint policy notes + poli-sci top-3).
+   For agricultural, resource and environmental economics journals (AJAE, AEPP, JAAE, JAE, ERAE, JAERE, AEL), read the dated publisher rules in [`field-journal-requirements.md`](../../references/field-journal-requirements.md): where the statement goes (cover letter, methods section, a declaration at submission) and what it holds. Use the publisher's own rule; AEA or Econometric Society text is never presented as another journal's rule.
 2. **Verify the current policy on the journal's own site** (`WebSearch`/`WebFetch`: "<journal> artificial intelligence policy authors", the journal's submission guidelines page). Policies moved fast in 2025–2026; a cached or remembered policy is not good enough for a submission. Record the URL and retrieval date in the output.
 3. If no explicit AI policy exists, default to the strictest common denominator (disclose tools, scope of use, and human responsibility) — over-disclosure is free; under-disclosure is not.
 
 ### Phase 2 — Inventory what was actually used
 
-Interview briefly (or infer from the repo when evident — e.g. `quality_reports/`, session logs, a CLAUDE.md):
+Interview briefly (or infer from the repo when evident — e.g. `quality_reports/`, session logs, a CLAUDE.md). Read the full AI-use log first when the paper has one (`/paperhumanwrite` keeps it; [`econ-skills.md`](../../rules/econ-skills.md) sends every AI writing assist there):
 
 - **Which tools** (Claude Code, Copilot, ChatGPT, Grammarly-class) and **for what**: writing/editing prose, code authoring, code review, literature search, data analysis, translation.
 - **What stayed human**: research design, identification choices, interpretation, final verification of every number and citation (tie to the repo's own verification story — `/audit-reproducibility`, `/verify-claims` — when true, *say so*: "all AI-assisted numbers were independently verified against code" is a strength, not a confession).
@@ -43,7 +44,7 @@ Write `quality_reports/submission_disclosures_[manuscript-slug].md` containing:
 3. **Conflict-of-interest** — funding sources, paid/unpaid positions, data-provider relationships (IRB/data-use agreements often constrain what must be stated; cross-ref [`confidential-data.md`](../../rules/confidential-data.md)).
 4. **Data availability** — aligned with the replication deposit: openICPSR/DCAS language when the target is an AEA-imprint journal (delegate the deposit itself to [`/replication-package`](../replication-package/SKILL.md); restricted-data access language per [`confidential-data.md`](../../rules/confidential-data.md)).
 
-With `--statements-only`, emit the statements to chat without writing the file. With `--no-ai`, skip statement 1 (the user asserts no AI assistance — note in chat that the repo's own session logs may contradict this, if they visibly do).
+With `--statements-only`, emit the statements to chat without writing the file. With `--no-ai`, skip statement 1 (the user asserts no AI assistance — note in chat that the repo's own session logs may contradict this, if they visibly do), unless the target journal requires a declaration even when no AI was used (Applied Economics Letters, per [`field-journal-requirements.md`](../../references/field-journal-requirements.md)): then statement 1 is a short "no generative AI was used" declaration.
 
 ### Phase 4 — Parity check against the manuscript
 
@@ -57,7 +58,7 @@ Grep the manuscript for an existing acknowledgments/disclosure section; flag con
 
 ## Flags
 
-- `--no-ai` — Skip the AI-use statement (user asserts none was used). The skill still warns if repo evidence visibly contradicts the assertion.
+- `--no-ai` — Skip the AI-use statement (user asserts none was used), or write a short "no generative AI was used" declaration where the journal requires one. The skill still warns if repo evidence visibly contradicts the assertion.
 - `--statements-only` — Print the statements to chat; write no file.
 
 ## Cross-references

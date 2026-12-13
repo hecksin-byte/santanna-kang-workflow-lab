@@ -40,14 +40,14 @@ AI가 쓴 코드는 오류 없이 돌아가도 결과가 틀릴 수 있어요. �
 
 | 단계 | 내가 하는 일 | Claude가 하는 일 |
 | --- | --- | --- |
-| 0. 연구질문 메모(research question memo), `sk-rq-memo` | 질문, 중요성, 예상 기여, 식별(identification)의 핵심을 반 쪽으로 써요. | 메모를 다 쓰면 비평해요. 메모를 대신 쓰지 않아요. |
+| 0. 연구질문 메모(research question memo), `sk-rq-memo` | 질문, 중요성, 예상 기여, 식별(identification)의 핵심을 반 쪽으로 써요. 저널 논문이면 목표 저널, 논문 종류, 단어 수와 그림·표 수 예산도 써요. | 메모를 다 쓰면 비평해요. 메모를 대신 쓰지 않아요. 원하면 가장 가까운 논문을 확인해 줘요(판정은 하지 않아요). |
 | 1. 자료 읽기, `sk-sample-step` | 읽기 전에 의도한 표본(관측 단위, 연도, 결측 부호 등)을 써요. | 원파일을 글자 그대로 읽은 목록과 읽기 코드를 보여 주고, 승인하면 실행해요. |
 | 2. 표본 만들기, `sk-sample-step` | 조작(operation)마다 실행 뒤에 성립해야 할 조건을 써요. | 내 조건을 단언(assertion)으로 옮긴 코드를 보여 주고, 승인하면 실행해요. |
 | 3. 사양 카드, `sk-spec-card` | 예상 부호와 크기를 쓰고 카드를 승인해요. | 추정 대상, 표본, 식, 코드 초안을 준비해요. |
 | 4. 추정(estimation), `sk-spec-card` | 결과를 보고 2~3문장 요약을 먼저 써요. | 승인한 사양만 실행하고, 실제로 적용된 옵션을 출력해요. |
 | 5. 질문 점검, `sk-question-check` | 확인 질문 두 개에 답하고, 질문이나 주장이 바뀌었는지 판단해요. | 분석 자료나 표를 확정할 때 확인 질문을 내요. |
-| 6. 집필, `econ-write` | 서론, 기여, 결과 해석을 직접 써요. | 구조를 제안하고 비평해요. 그 밖의 문단은 초안을 써도 돼요. |
-| 7. 마지막 점검, `/audit-reproducibility` | 어긋난 숫자를 고치거나 이유를 적어요. | 전체를 다시 돌리고, 본문의 숫자를 출력 파일과 대조해요. |
+| 6. 집필, `econ-write` | 서론, 기여, 결과 해석을 직접 써요. | 구조를 제안하고 비평해요. 그 밖의 문단은 초안을 써도 돼요. 내 핵심 문단은 바꿔 쓰지 않아요(`.claude/rules/econ-skills.md`). |
+| 7. 마지막 점검, `/audit-reproducibility` | 어긋난 숫자와 어긋난 사양 설명을 고치거나 이유를 적어요. | 전체를 다시 돌리고, 본문의 숫자를 출력 파일과 대조해요. 원고의 사양 설명을 사양 카드와 대조하고, 목표 저널의 형식 한도(`scripts/check-submission-format.py`)를 세요. |
 
 실행할 때마다 스크립트가 검증 표(verification table)를 새로 써요. 검증 표에는 들어간 행과 나온 행, 결측 수 변화, 코드와 자료의 지문(hash)이 남아요. 단계마다 자세한 순서는 [사용설명서.md](../사용설명서.md) 4절에 있어요.
 
@@ -105,11 +105,13 @@ Claude가 한국어로 답하게 하려면 내 PC의 `~/.claude/CLAUDE.md`에 �
 이 배포본만으로 0~5단계(메모부터 질문 점검까지)는 모두 쓸 수 있어요. 아래 기능은 따로 준비해야 해요.
 
 - **`econ-write`, `econ-review`**: 다른 사람이 만든 스킬이라 저장소에 넣지 않았어요. 6단계 집필과 깊은 진단에 쓰려면 직접 설치하세요. 설치 주소와 라이선스(license)는 [사용설명서.md](../사용설명서.md) 10절에 있어요.
-- **`paperhumanwrite`, `termhumanwrite`**: 저장소에 들어 있어요. 다른 모델 두 개에게 검토받는 단계는 내가 쓸 수 있는 모델로 바꿔서 쓰세요.
+- **`paperhumanwrite`, `termhumanwrite`**: 저장소에 들어 있어요. 영어 원고가 기본이고, 한국어 원고는 한국어 점검으로 바꿔서 해요. 다른 모델 두 개에게 검토받는 단계는 내가 쓸 수 있는 모델로 바꿔서 쓰세요.
 - **`paper-flow-map`**: 논문 흐름 지도를 Claude 아티팩트(artifact) 페이지로 게시해요. 아티팩트를 게시할 수 있는 환경에서만 작동해요.
-- **`econ-paper-prefs`, `gpt-review`, `CCC`, `CCCX`**: 배포본을 만든 사람의 PC에만 있어요. 이 스킬을 부르는 단계는 다른 PC에서 작동하지 않아요.
+- **`econ-paper-prefs`**: 저장소에 들어 있어요. 논문 본문·초록의 언어와 두 언어 초록 규칙이에요. Claude가 알아서 읽어요.
+- **`CCC`, `CCCX`**: 저장소에 들어 있어요. `/CCC`는 GPT Astra와 단계마다 논의하며 일하거나 결과물 하나를 검토받을 때 써요. `/CCCX`는 결정이 걸린 큰 판단을 세 모델(GPT Astra, Claude Opus, Gemini Neon)의 독립 의견과 교차 검토로 정할 때 써요. `CCC`에는 Codex CLI가, `CCCX`에는 Codex CLI, Claude Code CLI, Antigravity CLI(`agy`)가 필요해요. 각 회사의 약관은 [README.md](../README.md#provider-terms-for-ccc-and-cccx)의 "Provider terms for CCC and CCCX"에 있어요.
+- 배포본을 만든 사람의 `gpt-review`는 넣지 않았어요. `CCC`와 하는 일이 겹쳐서 하나만 남겼어요.
 
-저장소 검사의 마지막 "personal-skills drift" 단계는 만든 사람의 PC용이라, 다른 PC에서는 건너뛰어요.
+저장소 검사(`./scripts/backtest.sh`)의 마지막 "personal-skills drift"는 스킬이 아니라 검사 단계의 이름이에요. 이 단계는 저장소에 든 개인 스킬 사본 6개가 배포본을 만든 사람의 PC(`~/.claude/skills/`)에 있는 원본과 같은지 비교해요. 원본은 그 PC에만 있어서, 다른 PC와 GitHub의 자동 검사에서는 "skipped" 한 줄을 찍고 넘어가요. 내 PC에서는 신경 쓰지 않아도 돼요.
 
 ## 8. 기록이 남는 곳
 

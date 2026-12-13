@@ -26,6 +26,9 @@ method: the estimator, fixed effects and standard errors are the user's choice.
 3. **Card or no card.** `full`: every main table has a card; tables that are not main tables
    (descriptive statistics, appendix) follow "Cardless tables" below. `light`: the user picks 1–2
    key tables for cards; every other table follows "Cardless tables".
+   For `full`, when the main tables are first planned, show the exhibit budget from the memo's
+   target-journal line beside the planned main tables and figures; the user decides what stays in
+   the main text.
 4. **Resume at the first applicable missing or unresolved gate** (card, step log, ledger rows of
    these `Spec ID`s, verification files):
    - card without the user's items 7, 8 or 10, or without item 9 (its text on a new estimator's

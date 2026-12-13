@@ -17,7 +17,9 @@ NAME_RE = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 # Copies of the owner's personal skills, synced as-is by scripts/sync-personal-skills.py
 # (keep this set equal to SKILLS there). An edit here is overwritten by the next sync, so
 # the body-size finding is an advisory for them: shorten the personal version instead.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite"}
+# The name-format finding is an advisory too: CCC and CCCX keep the owner's upper-case
+# command names, and their Claude Code-only fields already rule out the portable surfaces.
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX"}
 
 def main():
     errs, warns = [], []
@@ -41,8 +43,12 @@ def main():
         name = (field("name") or "").strip().strip('"\'')
         desc = field("description") or ""
         if not name:                       errs.append(f"{rel}: missing required 'name'")
-        elif not NAME_RE.fullmatch(name):  errs.append(f"{rel}: name '{name}' violates spec format")
+        elif not NAME_RE.fullmatch(name) and d not in BUNDLED_SKILLS:
+            errs.append(f"{rel}: name '{name}' violates spec format")
         elif name != d:                    errs.append(f"{rel}: name '{name}' != directory '{d}'")
+        elif not NAME_RE.fullmatch(name):
+            warns.append(f"{rel}: name '{name}' violates spec format — bundled personal skill: "
+                         f"keeps the owner's command name (/{name}); it is Claude Code-only anyway")
         if not desc:                       errs.append(f"{rel}: missing required 'description'")
         elif len(desc) > 1024:             errs.append(f"{rel}: description {len(desc)} chars > 1024 spec max")
         n = body.count("\n")

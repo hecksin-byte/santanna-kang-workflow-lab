@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 sync-personal-skills.py — keep the repository copies of the owner's personal
-skills paper-flow-map, termhumanwrite and paperhumanwrite in step with the
-personal versions in ~/.claude/skills/.
+skills paper-flow-map, termhumanwrite, paperhumanwrite, econ-paper-prefs, CCC
+and CCCX in step with the personal versions in ~/.claude/skills/.
 
 The personal version is the source of truth. On the owner's PC Claude Code
 loads it, because a personal skill overrides a project skill of the same name
@@ -28,7 +28,15 @@ Repo-only edits, re-applied on every --apply:
     term paper (origin, factual-fix and earlier-decision examples) are replaced
     with generic examples;
   - paperhumanwrite/SKILL.md: the "Reviewer commands (owner's PC): " line is
-    replaced with generic wording.
+    replaced with generic wording;
+  - econ-paper-prefs/SKILL.md: the "Moved here from ..." line (the owner's plugin
+    history) is replaced with a line saying these are the lab's default language rules;
+  - CCCX/SKILL.md: the "Follow each provider's terms ..." line points to the
+    provider-terms links in this repository's README.md instead of the runner's own
+    README, which is not shipped.
+The owner's personal skill gpt-review is not bundled (owner decision 2026-12-14): CCC
+covers a one-shot GPT review with a two-turn run on the newest Astra at xhigh, and
+CCCX needs CCC's runner, so one GPT-review path is kept.
 --apply refuses to write a copy that would still hold a drive path (D:/,
 C:/Users/...) or a claude.ai/artifact/ link; check-repo-hygiene.py rejects the
 same patterns in the committed copy.
@@ -50,7 +58,7 @@ DEFAULT_SOURCE = Path.home() / ".claude" / "skills"
 # The same names are BUNDLED_SKILLS in check-spec-conformance.py, check-skill-integrity.py
 # and check-repo-hygiene.py: the first two treat findings inside these copies as advisories,
 # and check-repo-hygiene.py rejects machine paths and private links in them.
-SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite")
+SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX")
 
 EXCLUDE_DIRS = {"__pycache__"}
 EXCLUDE_SUFFIXES = (".pyc",)
@@ -105,6 +113,21 @@ LINE_EDITS = {
             "parallel."
         ),
     },
+    ("econ-paper-prefs", "SKILL.md"): {
+        "Moved here from ": (
+            "Lab default: these are the repository owner's language rules for papers, shipped "
+            "as a starting point. Change your personal copy if your lab or journal differs. "
+            "These rules apply equally to econ-write, econ-review and any other paper work."
+        ),
+    },
+    ("CCCX", "SKILL.md"): {
+        "Follow each provider": (
+            "Follow each provider's terms and usage policies (linked under \"Provider terms for "
+            "CCC and CCCX\" in this repository's README.md). The user is responsible for "
+            "compliance. Call `agy` only through `model_bridge.py`. Never read or reuse a CLI's "
+            "sign-in tokens."
+        ),
+    },
 }
 # Text cut from the one line that holds its label, from the label to the end of that line.
 LABEL_CUTS = {
@@ -113,7 +136,10 @@ LABEL_CUTS = {
     ("termhumanwrite", "SKILL.md"): ("- Neon: ",),
 }
 # Machine paths and private links; check-repo-hygiene.py holds the same pattern.
-LEAK = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]|claude\.ai/artifact/|/(?:home|Users)/[^/\s`'\"]+/")
+# A letter after a backslash is a regex escape (\d:\d in a timestamp pattern), not a
+# drive, and C:\Windows is the generic SystemRoot fallback in the CCC runner.
+LEAK = re.compile(r"(?<![A-Za-z0-9\\])[A-Za-z]:[/\\](?![/\\]*Windows\b)|claude\.ai/artifact/"
+                  r"|/(?:home|Users)/[^/\s`'\"]+/")
 MAX_DIFFS = 3
 MAX_DIFF_LINES = 40
 

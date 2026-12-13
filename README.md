@@ -192,7 +192,7 @@ This workflow is designed as a **single hub for an entire research program** —
 ## What's Included
 
 <details>
-<summary><strong>18 agents, 68 skills, 39 rules, 11 hooks</strong> (click to expand)</summary>
+<summary><strong>18 agents, 71 skills, 40 rules, 11 hooks</strong> (click to expand)</summary>
 
 ### Agents (`.claude/agents/`)
 
@@ -291,6 +291,21 @@ This workflow is designed as a **single hub for an entire research program** —
 | `/paper-flow-map` (2026-11-28) | One artifact page per paper: plain notes per chapter and section, the run log of the code actually run, and the Sant'Anna-Kang stage record. Bundled copy of the owner's personal skill, refreshed by `scripts/sync-personal-skills.py` |
 | `/paperhumanwrite` (2026-12-01) | Stage 6, after `econ-review` — the final voice and AI-style pass on a journal paper: calibrated to the target journal's pre-2023 open-access articles and the author's own papers, claim sentences suggested only (rewritten only when the author asks), two independent model reviews, and an AI-use log for the journal's disclosure. Bundled copy of the owner's personal skill |
 | `/termhumanwrite` (2026-12-01) | The final content and AI-style pass on a course term paper: two independent model reviews in three rounds, edits applied to the submission file (including Hangul `.hwp`) without touching its layout; the user's request sets the scope. Bundled copy of the owner's personal skill |
+| `econ-paper-prefs` (2026-12-14) | The language rules for a paper: Korean or English body and abstract, a Korean + English bilingual abstract, and how `econ-write` and `econ-review` apply to a Korean manuscript. Claude reads it on its own whenever a paper's language comes up and alongside `econ-write` or `econ-review`. Bundled copy of the owner's personal skill (lab default; change your personal copy if your lab differs) |
+| `/CCC` (2026-12-14) | Work through a task stage by stage with the newest GPT Astra at `xhigh` reasoning, or get one finished deliverable reviewed by it in a two-turn run; every call goes to a ledger with retry and quota holds. Only when you type `/CCC`. Needs the Codex CLI signed in with ChatGPT. Bundled copy of the owner's personal skill |
+| `/CCCX` (2026-12-14) | A decision with something at stake (a design choice, a revision strategy, the structure of a paper): independent opinions from GPT Astra, Claude Opus and Gemini Neon, one fixed cross-review, then a blocker round on Claude's candidate. Only when you type `/CCCX`. Needs the Codex CLI, the Claude Code CLI and the Antigravity CLI (`agy`); uses the runner in `.claude/skills/CCC/scripts/`. Bundled copy of the owner's personal skill |
+
+The owner's personal skill `gpt-review` (a one-shot read-only Codex review through the Codex plugin) is not shipped: `/CCC` covers the same one-shot review with a two-turn run on a pinned model, and `/CCCX` needs `/CCC`'s runner anyway, so one GPT-review path is kept (owner decision 2026-12-14).
+
+#### Provider terms for CCC and CCCX
+
+`/CCC` and `/CCCX` call other companies' command-line tools with your own sign-in. Follow each provider's terms and usage policies; you are responsible for compliance. The runner never reads or reuses a CLI's sign-in tokens.
+
+- Anthropic: [Consumer Terms](https://www.anthropic.com/legal/consumer-terms), [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Usage Policy](https://www.anthropic.com/legal/aup), [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
+- OpenAI (Codex CLI): [Terms of Use](https://openai.com/policies/terms-of-use/), [Usage Policies](https://openai.com/policies/usage-policies/).
+- Google (Antigravity CLI, `agy`): [Antigravity Terms](https://antigravity.google/terms).
+
+The runner and `model_bridge.py` are MIT-licensed (Copyright (c) 2026 hecksin-byte). They are written for Windows; other systems are untested.
 
 #### Third-party skills to install yourself
 
@@ -362,6 +377,7 @@ Rules use path-scoped loading: **always-on** rules load every session; **path-sc
 | `confidential-data` (v2.0) | `data/**`, `**/*.dta`, `**/restricted/**`, `**/confidential/**` | Restricted/IRB-data protocol: never commit raw data, disclosure clearance before release, restricted-data-safe multi-author git topology |
 | `inference-robustness` (v2.0) | `scripts/**/*.R`, `scripts/**/*.do`, `scripts/**/*.py` | Multiple-testing (FWER/Romano-Wolf vs FDR/Anderson sharpened-q, pre-register the family) + specification-curve / leave-one-out / wild-cluster-bootstrap robustness |
 | `staged-analysis` (2026-11-27) | `scripts/**`, `quality_reports/papers/**`, `paper/**` | Sant'Anna-Kang Workflow for new papers: the author writes first, the model runs only approved operation bundles, verification tables from executed output, a spec ledger with a before/after-results mark, a step log, the away-from-keyboard scope |
+| `econ-skills` (2026-12-14) | `paper/**`, `quality_reports/papers/**`, `quality_reports/response-to-referees*` | How the workflow uses the third-party `econ-write` and `econ-review` on a lab paper: the author writes the core parts first at every stage, a named target journal, the draft checked against the paper's records, a closest-paper check without a verdict, and the parts of those skills the lab does not use |
 | `python-code-conventions` (2026-11-27) | `scripts/**/*.py` | Straight-line Python analysis scripts with Korean what-and-why comments; every merge states `how`/`validate`/`indicator`; options with statistical defaults stated; pandas behaviours that change results without an error |
 
 ### Templates (`templates/`)

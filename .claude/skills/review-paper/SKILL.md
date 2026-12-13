@@ -241,7 +241,8 @@ These are the tough questions a top referee would likely raise:
 
 - **Be constructive.** Every criticism should come with a suggestion.
 - **Be specific.** Reference exact sections, equations, tables.
-- **Think like a referee at a top-5 journal.** What would make them reject?
+- **Think like a referee at the target journal the author names.** What would make them reject? If no journal is named, ask for one before reviewing.
+- **Never review a manuscript the user is refereeing.** Referee material is confidential, and some journals (JAERE among them) do not allow reviewers to use AI to critique manuscripts.
 - **Distinguish fatal flaws from minor issues.** Not everything is equally important.
 - **Acknowledge what's done well.** Good research deserves recognition.
 - **Do NOT fabricate details.** If you can't read a section clearly, say so.

@@ -44,7 +44,9 @@ Procedure and principles: [`staged-analysis.md`](../../rules/staged-analysis.md)
    processing it in this session, showing rows and value examples (minimum and maximum included)
    on screen, and — for restricted data — writing counts, minima, maxima and estimates into
    tracked files. Record the answer
-   in B-1. If processing is not allowed, stop.
+   in B-1. If processing is not allowed, stop. In the same entry the user also records who
+   controls access to the data, what may be shared, and how an outside replicator could obtain or
+   reconstruct it; Stage 7 checks this against the target journal's data and code policy.
 5. Scripts go to `scripts/python/<paper>/NN_<name>.py` by default, each added to the paper's
    master script `scripts/python/<paper>/00_run_all.py` (a change to the master script is a bundle
    too); verification tables to `output/<paper>/verification/`; row-level files to

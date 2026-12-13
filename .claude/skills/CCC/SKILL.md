@@ -1,0 +1,57 @@
+---
+name: CCC
+description: "Claude Code × Codex 단계별 검토입니다. 작업 단계마다 최신 GPT Astra(xhigh)와 논의하며 진행하고, 마지막에 최종 결과를 확인합니다. 사용자가 이 스킬의 명령을 직접 입력할 때만 씁니다."
+when_to_use: Claude Code x Codex staged review - discuss each work stage with the newest GPT Astra (xhigh) as you go, then confirm the final result. Use only when the user types the command for this skill.
+disable-model-invocation: true
+argument-hint: <task, files or excerpts to work on or review>
+---
+
+# /CCC: Claude Code x Codex (Astra xhigh), stage by stage
+
+Do the task in stages and discuss **each stage** with the peer before moving on. Use the newest GPT Astra in the Codex model cache at `xhigh`. For a three-round debate, the user invokes the CCCX skill. Only debates offer file and check requests under the rules in the CCCX skill. Its default reviewers are Opus (`claude-opus-5-5`) at xhigh, Astra at xhigh and the newest Neon that `agy models` lists (High). If the bridge selects a fallback, describe it as a requested ID. For a debate, report the IDs from `models` in the command output.
+
+The current chat owns the task and all edits. Use the actual peer. Never simulate a reply or invoke this skill from a peer subprocess.
+
+Runner: `python "${CLAUDE_SKILL_DIR}/scripts/ccc.py"` (below: `ccc.py`). It calls `model_bridge.py`, the file next to it, in `prompt` mode and keeps its ledger in the folder `.cccx` in the user's folder (`~/.cccx/runs.sqlite3`). Older versions kept it in `%LOCALAPPDATA%/ResearchPairCCC`; the runner no longer reads that folder. Claude and Codex peers run with their tools switched off. Neon receives session deny rules for files, commands, URLs and MCP tools. Its web search can carry packet text, and it can start sub-agents. Windows only; it needs Python 3.11 or newer and the signed-in CLI of each peer (`codex` for Astra). Honor a model or effort the user names (`--peer`, `--effort`); otherwise do not add them.
+
+## Set the scope and the stages
+Use the user's goal, named files or excerpts, deliverable and completion condition. If the invocation contains no task, ask for it first. Send only the necessary portion of authorized material. Never send conversation history, credentials or unrelated files. A short sanitized goal goes with every turn.
+
+Split the work into the stages you will actually do (for example: find the data and prior requests; classify the cause; draft the fix or text; verify). Usually 2 to 5 stages. Merge trivial stages so each exchange is worth a call (one xhigh call can take from tens of seconds to minutes). In your task list, pair each stage with its exchange; do not put a single "review" step at the end.
+
+## Flow
+**Running an exchange.** Run each `exchange` in the background. A call can exceed the shell tool’s foreground limit. The default bridge limit is 900 s. The runner allows another 60 s if the bridge stalls. Use `--timeout SECONDS` (60 to 900) to set a different limit on `exchange` or `retry`. A retry without that option keeps the previous limit.
+
+Redirect the JSON to a UTF-8 file and read it when the same job finishes. Windows PowerShell 5.1 writes UTF-16 with `>`. Set the encoding explicitly or use shell-tool redirection that writes UTF-8. Do not poll with sleep loops. Never start a second `exchange` while one is in flight. If unsure, read `status ID` first.
+
+1. **Record the baseline.** `python ccc.py start --host claude --file goal.txt`, plus a repeated `--target <absolute-file-path>` for every original you may edit (including new files). Use direct paths without symlinks or junctions. Keep the run ID. Write messages as UTF-8 files outside the deliverable; short fixed messages can use `--text`. In the goal and the messages, name a file by its file name, never by its full path: a full path can hold the user’s name, and these texts go to the reviewer’s provider. Treat arbitrary text as data, never shell syntax.
+2. **Turn 1 - plan (and stage 1 if it is quick).** `python ccc.py exchange ID --turn 1 --file t1.txt`. Give the stage plan, your interpretation, the evidence so far, and the question that could change your plan. Ask for the strongest objection, its location, and one practical check. Write messages in English, keeping original wording, identifiers and units where relevant.
+3. **One turn per stage.** After doing a stage, before starting the next: `python ccc.py exchange ID --turn N --file tN.txt` (N = previous + 1; earlier turns are included automatically, see below). Give what you did, the exact results (numbers, diffs, test output, quoted passages), how you handled each earlier objection (accepted, rejected with reason, or open), and the next step. Ask which objection holds against this stage and whether anything blocks the next stage. Act on accepted objections before moving on. Agreement alone is never verification.
+   - Earlier turns travel with every call: every peer reply in full, your first and latest earlier messages in full, and each other earlier message as its first line only. Start every message with a one-line summary of the stage and its result (for example `TURN 3 - classification done: 2 of 5 causes ruled out`). Send only the new evidence for this stage and refer to earlier turns by number instead of repeating them; if the peer needs an older passage again, quote it in the current message. A peer only has the turns it answered: when you ask a peer that skipped stages (left out with `--peer`), include a short summary of the skipped stages' evidence.
+   - If an objection shows an earlier stage was wrong, reopen that stage, rerun the checks that depend on it, and report the correction in the next numbered turn.
+   - Code: include the failing input or expected behavior, the relevant diff and the actual test result. Check normal use, existing inputs and relevant failure/retry behavior.
+   - Manuscript or data: include exact wording or rows, page/table/column, variable and unit. Check outcome vs proxy and association vs causation against the source. Mark inaccessible passages or estimates unverified.
+4. **Last turn - final candidate.** Send the finished deliverable (or its exact diff), the disposition of every objection so far, and the checks actually run. Ask what still holds and whether it blocks delivery. If you accept an objection that materially changes the candidate, fix it, rerun the affected checks, and send the revised candidate to every peer in a new final turn before closing; the run must not close on a final the peers did not see. If a peer cannot review the revised final because of the 40-turn limit, close the run as `stopped`, say so, and report the change that peer did not see.
+5. **Apply and verify.** Immediately before editing a registered file run `python ccc.py check ID` (or `check ID --target <path>` before the first edit to each file when applying in stages). On conflict, keep the current files, close as stopped and start a fresh baseline. Re-read affected context and use context-checked edits. A new target needs a fresh run. Verify the applied result against the task.
+6. **Close and report.** `python ccc.py finish ID --outcome complete --file summary.txt` (needs at least 2 turns, every reply ok, and every peer in the first and last turn). Report in the user's language: outcome, changes, direct checks, the disposition of each peer objection by stage (fixed, rejected with reason, or still open), and the run ID. For a staged run, use the model evidence in each reply’s `meta`. If the CLI supplied no model evidence, label the ID as requested. Distinguish what the peer advised from what the host reproduced. Follow the user's authorization for commits, sending email, merges or publication.
+
+## Recover an interrupted review
+Read `python ccc.py status ID` and replay the same `exchange` with identical input. Replay keeps recorded answers and never adds a peer to the turn. It adopts a finished answer if the bridge left one. For a `failed` call marked `"sent": false`, fix the cause before replay. The next turn waits for all earlier replies. The runner never resends a recorded call by itself, except one it can establish was never sent.
+
+If a call remains reserved past its own limit plus 60 s, `status` shows `unknown`. Replay the same command. If there is no finished answer, the runner writes a cancel file. It automatically resends a call it can establish was never sent. If the call may have gone out, it tells you to use `retry`.
+
+At the first restriction, read `error` and the row’s `meta.restriction` (`class` and `text`). A call refused because of an existing hold has `meta.provider_hold` instead. A notice that arrived after a stop is under `meta.after_stop.restriction`. The runner checks the CLI’s own error text.
+
+For `block` (including a 403, terms or suspension notice), stop with `finish ID --outcome stopped --text "reason"` and show the user the provider’s message word for word. Do not retry. The provider is on hold across runs in the ledger. Never run `unhold` yourself. The user decides whether to lift the hold after settling the notice with the provider.
+
+For `signin`, ask the user to sign in again. For `limit`, ask them to wait for a reset or change the plan. Retry only after they confirm.
+
+On the latest turn, run `python ccc.py retry ID --turn N --peer P` for one eligible `failed` call or an `unknown` call marked `"timed_out": true`, `"interrupted": true` or `"stale": true`. A runner-enforced timeout or interruption may also show `"killed_by": "runner"`. A `block` forbids retry. `retry` also takes an `unknown` call that ended without a usable result (`failure_kind` `no_metadata`, `runner_error` or `runner_verdict`). An `unknown` call whose kill was not confirmed (`kill_failed`), or one recorded by an older version, can be retried once its own limit plus 60 s has passed. When `retry` refuses a call, its message says why. Tell the user when a call was sent twice. Find the previous attempt under `attempts` in `status ID`.
+
+On cancellation or an unresolved interruption, stop sending requests. Close with `python ccc.py finish ID --outcome stopped --text "reason"` and report the actual state. Closing writes cancel files for calls in flight. The bridge normally stops its CLI within about a second. Before a new run repeats a possibly sent call, check that the previous exchange’s bridge and reviewer have stopped. Treat a `stopped` row without a delivery result (`after_stop`) as possibly sent. Never broaden sandbox or approval settings automatically.
+
+The plain-text ledger stores the submitted messages as sent and each reply trimmed of surrounding whitespace. Files you wrote for the run (goal, messages, redirected JSON) stay where you put them; `purge` does not remove them. Find a failed call’s retained scratch folder under `meta.scratch`.
+
+When the user asks to delete a run, close it and run `python ccc.py purge ID`. If `"purged": false`, release open files in `not_removed` and run it again. Report `"vacuumed": false` if the rows were deleted but the ledger could not be compacted. Deleted text may remain until a later purge compacts it.
+
+Explain that local purge leaves the providers’ stores and agy’s conversations in place. Deleting an agy conversation requires both `agy conversations clean` and deletion of its `~/.gemini/antigravity-cli/brain/<id>/` folder. Cleaning alone leaves the transcript and step outputs, plus the goal, briefs and candidate in `scratch/` for an Antigravity host.

@@ -11,6 +11,16 @@ Copy this block into `.claude/references/journal-profiles.md` (under the appropr
 
 **Bar.** [1-2 sentences: what it takes to clear the desk. Mention acceptance rate if known.]
 
+**Formal rules (official pages, checked YYYY-MM-DD, with URLs).** [Facts only; anything not on an official page goes under Bar or Typical concerns, marked as an assumption. These fields feed `scripts/check-submission-format.py` and `/submission-disclosures`.]
+- Length: [limit, and what counts toward it: footnotes, abstract, references, tables and figures; the journal's own counting tool if it names one]
+- Tables and figures: [cap, if any]
+- Abstract, keywords, JEL: [word cap; keyword cap and order; JEL codes required or not]
+- Language variant: [e.g. British English, if required]
+- Review: [anonymised or not; what must be removed; separate title page]
+- Data and code: [when (submission or acceptance), where, restricted-data procedure]
+- Cover letter and title page: [required statements]
+- AI disclosure: [where it goes and what it holds; publisher policy]
+
 **Domain-referee adjustments.**
 - Contribution 30 → [new] ([reason])
 - Lit positioning 25 → [new] ([reason])

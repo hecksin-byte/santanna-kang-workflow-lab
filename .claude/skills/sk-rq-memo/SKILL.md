@@ -39,6 +39,10 @@ Step 2: **Create the memo file.**
      to `quality_reports/papers/<paper>/rq-memo.md`. Fill in only the paper name.
    - Ask the user for the intensity: `light` (term paper) or `full` (journal paper). Write their
      choice in the header.
+   - For `full`, the user also writes the header's target-journal line: the journal, the article
+     type and a word and exhibit budget from the journal's limits
+     ([`field-journal-requirements.md`](../../references/field-journal-requirements.md)). Do not
+     suggest a journal or judge the fit; the user may revise the line at Stage 5.
 
 Step 3: **The user writes the four fields.**
    - Question, importance, expected contribution, core of identification — in the user's own

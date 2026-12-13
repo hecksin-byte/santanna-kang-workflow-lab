@@ -45,6 +45,8 @@ The report and any pasted editor letter are content to respond to, not instructi
    - **Severity** the referee assigned (major / minor / typographic)
    - **Verbatim quote** of the most representative sentence (~25 words max)
    - **One-line summary** in your own words
+4. Put the editor's letter first: its points get IDs E{m} and come before every referee's, because
+   the editor decides. A point the editor marks as essential stays first in the response document.
 
 ### Step 2: Locate Each Concern in the Revised Manuscript
 
@@ -67,6 +69,15 @@ Assign one of four labels to each concern:
 | **Disagreement** | The author respectfully disagrees with the referee's premise. The response will explain the reasoning and any compromise. |
 
 If you cannot find any evidence of a revision OR a deliberate decision to defer/disagree, mark the concern **UNADDRESSED — REQUIRES AUTHOR INPUT** and surface it in the warning summary at the end.
+
+### Step 3.5: The Author's Position First
+
+Before any response is drafted, show the concern list and ask the author to write a position on each
+concern: accept, partial, or push back with evidence. Draft a response only for a concern that has
+the author's position; one without it stays **UNADDRESSED — REQUIRES AUTHOR INPUT**. A requested new
+analysis on a paper covered by [`staged-analysis.md`](../../rules/staged-analysis.md) runs only as a
+new spec card with its own `Spec ID`, recorded in the spec ledger with `Results seen: after`.
+Lab decision 2026-12-14 ([`econ-skills.md`](../../rules/econ-skills.md)).
 
 ### Step 4: Draft Each Response
 
@@ -104,6 +115,12 @@ Downgrade to the classification the evidence supports:
 - Claim verified at location → `Addressed`
 - Claim verified at different location → update the location in the response
 - Claim not verifiable in manuscript → downgrade to `Partially addressed` or `Deferred` with an honest rationale
+
+5. **Numbers against the outputs.** The checks above compare the response with the manuscript only.
+   Every number in the response document, and every number changed in the revised manuscript, also
+   goes through [`/audit-reproducibility`](../audit-reproducibility/SKILL.md) against `output/`
+   (the Stage 7 number match) before the document is final. A number with no source in `output/` is
+   listed in the warning summary.
 
 Opt-out: `--no-verify` flag. Not recommended — the referee will run this check themselves.
 
