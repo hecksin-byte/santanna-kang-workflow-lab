@@ -9,32 +9,32 @@ Labels: **[read]** the page was read on the date above and the fact re-checked b
 | Journal | Length | Abstract and keywords | Review | Required title-page or cover-letter items |
 |---|---|---|---|---|
 | AJAE (AAEA, Wiley) | main text at most 10,000 words incl. footnotes; at most 12 tables and figures; **non-compliant papers are withdrawn without review** [read] | 250 words, up to 10 keywords, JEL codes (2020 final checklist) [agent] | anonymised: no acknowledgments or identifying information anywhere [read] | cover letter: pre-publication compliance, conflicts of interest, IRB and deception, ability to share data and code, main-text word count, table and figure count [read] |
-| AEPP (AAEA, Wiley) | 30 double-spaced pages incl. footnotes, tables, figures, references [agent] | 100 words [agent] | double-blind [agent] | legal or proprietary data limits in the cover letter [agent] |
+| AEPP (AAEA, Wiley) | 30 double-spaced pages incl. footnotes, tables, figures, references [read] | 100 words, no equations or citations [read] | double-blind; separate title page [read] | legal or proprietary data limits in the cover letter [read] |
 | JAAE (SAEA, Cambridge) | 12,000 words incl. references, tables, figures [read] | 100 words; at most 8 keywords in alphabetical order; JEL codes [read] | double-anonymous, at least two referees [read] | separate title page: competing interests, funding, data availability statement, AI declaration; CRediT roles [read] |
-| JAE (AES, Wiley) | normally at most 7,000 words; notes 1,500 [agent] | 250 words, up to 7 keywords, JEL codes; British English [agent] | double-anonymised; normally one major revision only [agent] | anonymised title page with the AI statement; an author must be a member of the Agricultural Economics Society (waivers exist) [agent] |
+| JAE (AES, Wiley) | normally at most 7,000 words; notes 1,500 [read] | 250 words, up to 7 keywords, JEL codes; British English [read] | double-anonymised; normally one major revision only [read] | separate title page with the AI statement; an author must be a member of the Agricultural Economics Society (waivers exist) [read] |
 | ERAE (EAAE, Oxford) | 8,000 words incl. abstract, tables, figures [read] | 100 words; at most 5 keywords [read] | three anonymous reviewers [read]; remove online copies for anonymity [agent] | cover letter with the AI disclosure; ethics statement with IRB details or a justified exemption; funding [read] |
 | JAERE (AERE, Chicago) | 16,000 words incl. references, tables, figures, with the AEA PDF Word Counter result attached [read] | 150 words [read] | blind status not stated on the official page (an older page says double-blind) [agent] | AI disclosure during submission; a disclosure statement per author; submission fee, not refunded on desk rejection [read] |
-| Applied Economics Letters (Taylor & Francis) | Letters article at most 2,000 words incl. references [agent] | 200 words, 3-6 keywords [agent] | single-anonymous [agent] | AI declaration even when AI was not used; data availability statement; funding; CRediT roles; submission fee [agent] |
+| Applied Economics Letters (Taylor & Francis) | Letters article at most 2,000 words incl. references and figure or table captions [read] | 200 words, 3-6 keywords [read] | single-anonymous, two reviewers [read] | AI declaration even when AI was not used; data availability statement; funding (or that none was obtained); CRediT roles [read]; submission fee [agent] |
 
 ## Data and code
 
 | Journal | When | What |
 |---|---|---|
 | AJAE | at acceptance [read] | data, readme and code, downloadable from the journal; TOP Level 1; raise proprietary or confidential data with the editor **at first submission**; preregistration strongly encouraged for experiments [read] |
-| AEPP | — | document data, models and estimation; make data available for replication [agent] |
+| AEPP | — | document data, models and estimation; make data available for replication [read] |
 | JAAE | at submission and publication [read] | data availability statement on the title page; resources available to reviewers at submission and public by publication; GitHub, Zenodo, Dataverse or OSF, not personal websites [agent] |
-| JAE | at submission [agent] | data availability statement; code as supplementary material for review; questionnaires and protocols for experiments [agent] |
+| JAE | at submission [read] | data availability statement; code as supplementary material for review; questionnaires and protocols for experiments; with proprietary data, explain why and how a third party can obtain access [read] |
 | ERAE | before publication [read] | datasets, programs, data sources and analysis details, published on the journal site; explain why if impossible [read] |
-| JAERE | — | empirical papers are published only if data and analysis are documented for replication; request an exemption in the cover letter [agent] |
-| Applied Economics Letters | on request [agent] | data availability statement; no code package required [agent] |
+| JAERE | — | empirical papers are published only if data and analysis are documented for replication; request an exemption in the cover letter [read] |
+| Applied Economics Letters | at submission [read] | data availability statement; if data are shared, deposit them in a recognised repository by submission [read]; no code package required [agent] |
 
 ## Generative-AI disclosure (where it goes)
 
-- **Wiley** (AJAE, AEPP, JAE): disclose substantial AI editing, text generation, translation, restructuring of argument, or AI used in methods; grammar and spelling fixes need none; JAE puts the statement on the title page [agent].
+- **Wiley** (AJAE, AEPP, JAE): disclose AI used to substantially edit, develop or translate any part of a manuscript; spelling, grammar and general editing need none; editors and reviewers may not upload a manuscript to an AI tool [read]. JAE puts the statement on the title page [read].
 - **Cambridge** (JAAE): the title page declares whether AI was used; generated text in acknowledgements or a footnote, data or analysis use in Methods, AI images in captions; tool name, version, dates and a description [read].
 - **Oxford** (ERAE): the cover letter, and Methods or Acknowledgements [read].
 - **Chicago** (JAERE): a short description during submission; reviewers may not use AI to critique manuscripts [read].
-- **Taylor & Francis** (Applied Economics Letters): a declaration, also when AI was not used [agent].
+- **Taylor & Francis** (Applied Economics Letters): a declaration, also when AI was not used [read].
 - AI is never an author anywhere. Keep the AI-use log that [`paperhumanwrite`](../skills/paperhumanwrite/SKILL.md) writes, and draft the statement with [`/submission-disclosures`](../skills/submission-disclosures/SKILL.md).
 
 ## Checking a manuscript against these limits
@@ -44,7 +44,7 @@ Labels: **[read]** the page was read on the date above and the fact re-checked b
 ## What editors say they screen for first
 
 - Scope and contribution before identification: the JAE editor asks "are we learning anything new and important?" (editorial, January 2024) [agent]; JAAE returned 80 of 167 submissions in 2024 without review as out of scope [secondary: SAEA newsletter].
-- Papers of purely local interest are out of scope at JAE [agent]; AEPP does not publish highly mathematical articles and edits for accessibility [agent]; JAERE lists exposition traits that make papers more likely to be published and cited (a clear introduction, self-explanatory tables, short paragraphs, no road-map paragraph, a conclusion that does not repeat the introduction) [read].
+- Papers of purely local interest are out of scope at JAE [read]; AEPP does not publish highly mathematical articles and edits for accessibility [read]; JAERE lists exposition traits that make papers more likely to be published and cited (a clear introduction, self-explanatory tables, short paragraphs, no road-map paragraph, a conclusion that does not repeat the introduction) [read].
 - Acceptance rates: AJAE about 11% (2019) [secondary]; JAE 11% (2024) [agent]; JAAE 21.6% (2024) [secondary]; Applied Economics Letters 35% [agent]. AEPP, ERAE and JAERE publish none.
 
 ## Sources

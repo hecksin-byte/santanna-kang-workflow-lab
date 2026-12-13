@@ -178,6 +178,7 @@ Matching numbers cannot show that the manuscript describes the specification the
 - Report each mismatch with the three sources side by side. It goes back to the author, who decides which side changes; this phase never edits the manuscript or the code.
 - It prescribes no estimator, diagnostic or tuning choice, and it does not judge whether the specification is right ([`meta-governance.md`](../../rules/meta-governance.md)).
 - Before the first use on a paper, run it once on a planted mismatch (the text names one clustering level, the code uses another) and record whether it was flagged. A check that misses the planted case is not relied on.
+  - Template test, 2026-12-14: on a synthetic fixture with two planted mismatches (county versus farm clustering; a 2010 versus 2011 start year), a Sonnet reader flagged both and marked the six agreeing dimensions as agreeing. Its own first-line count was off by one, so count the mismatch rows of its table, not its header.
 - Data-use terms apply: the reader gets code and text, never row-level data.
 
 ### Phase 5: Report
