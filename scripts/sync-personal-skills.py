@@ -35,7 +35,8 @@ Repo-only edits, re-applied on every --apply:
     provider-terms links in this repository's README.md instead of the runner's own
     README, which is not shipped;
   - korhumanwrite/SKILL.md: the line on where the rule documents came from and the
-    ".hwp" line, which names the owner's personal-skill path, get generic wording;
+    ".hwp" line, which names the owner's personal-skill path, get generic wording; the
+    ".hwpx"/".docx" line drops the owner's `hwp-read` skill, which is not shipped;
   - korhumanwrite/references/: the first rule document's dated header line says who
     wrote it, and three examples in the second that resemble the owner's research
     topic are replaced with neutral ones.
@@ -134,6 +135,11 @@ LINE_EDITS = {
             "   - `.hwp`: the sibling `termhumanwrite` skill's `tools/dump_text.py`, then "
             "`iconv -f UTF-16 -t UTF-8`. Pass Windows paths, run Python with "
             "`PYTHONUTF8=1 python -I`."
+        ),
+        "   - `.hwpx`, `.docx`: read with the `hwp-read` skill": (
+            "   - `.hwpx`: the same route as `.hwp` (Hangul opens both; checked 2026-12-14). "
+            "`.docx`: `pandoc -t plain`. If the tool for the format is not installed, ask the "
+            "user for a `.txt` or `.md` export. These two formats are report-only (see step 6)."
         ),
     },
     # The rule documents: the header names who wrote them, and the examples that resemble the
