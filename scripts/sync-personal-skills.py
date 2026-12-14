@@ -34,7 +34,8 @@ Repo-only edits, re-applied on every --apply:
   - CCCX/SKILL.md: the "Follow each provider's terms ..." line points to the
     provider-terms links in this repository's README.md instead of the runner's own
     README, which is not shipped;
-  - korhumanwrite/SKILL.md: the line on where the rule documents came from and the
+  - korhumanwrite/SKILL.md: the opening line, which names the session that built the
+    skill, the line on where the rule documents came from and the
     ".hwp" line, which names the owner's personal-skill path, get generic wording; the
     ".hwpx"/".docx" line drops the owner's `hwp-read` skill, which is not shipped;
   - korhumanwrite/references/: the first rule document's dated header line says who
@@ -127,6 +128,11 @@ LINE_EDITS = {
         ),
     },
     ("korhumanwrite", "SKILL.md"): {
+        "Korean sibling of `/termhumanwrite` and `/paperhumanwrite`": (
+            "Korean sibling of `/termhumanwrite` and `/paperhumanwrite` (both are for English "
+            "text). Built on 2026-12-06 from two rule documents that were checked against their "
+            "sources. The user talks with you in Korean. Report in Korean."
+        ),
         "Both documents are in `references/` next to this file": (
             "Both documents are in `references/` next to this file. Each lists its sources at "
             "the end."

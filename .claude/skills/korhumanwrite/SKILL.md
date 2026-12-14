@@ -8,7 +8,7 @@ argument-hint: <file (.md/.txt/.tex/.hwp/.hwpx/.docx) or pasted text> [genre: ë…
 
 # Korean human writing
 
-Korean sibling of `/termhumanwrite` and `/paperhumanwrite` (both are for English text). Built on 2026-12-06 in session e23c6531 at the user's request, from two documents that session wrote and verified against their sources. The user talks with you in Korean. Report in Korean.
+Korean sibling of `/termhumanwrite` and `/paperhumanwrite` (both are for English text). Built on 2026-12-06 from two rule documents that were checked against their sources. The user talks with you in Korean. Report in Korean.
 
 ## Rule sources (read before every run)
 
