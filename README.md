@@ -313,6 +313,7 @@ The workflow also calls `econ-write` (stage 6 and the writing route in `CLAUDE.m
 
 - `econ-write` — [hanlulong/econ-writing-skill](https://github.com/hanlulong/econ-writing-skill) (MIT).
 - `econ-review` — [hanlulong/econ-paper-review-skill](https://github.com/hanlulong/econ-paper-review-skill) (PolyForm Noncommercial 1.0.0: noncommercial use only). It needs Python 3.10 or later, and Poppler for full PDF ingestion.
+- The lab rule [`econ-skills.md`](.claude/rules/econ-skills.md) names parts of `econ-write` and `econ-review` that were checked against `econ-writing-skill` commit `f2bf7a2` and `econ-paper-review-skill` v0.3.3 (commit `f606772`). With a newer install, recheck those parts; if one is missing, the rule asks you to tell the owner.
 
 ### Research Workflow
 

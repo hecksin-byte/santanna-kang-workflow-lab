@@ -12,7 +12,12 @@ every item below was scored at least 8 out of 10 by all three reviewers).
 
 `econ-write` and `econ-review` are third-party skills that each member installs (README, "Third-party
 skills to install yourself"). The lab does not edit or ship them. This rule sets how the workflow
-uses them. On a new paper it adds to [`staged-analysis.md`](staged-analysis.md), which wins where the
+uses them. The parts of the two skills it names were checked on 2026-12-14 against
+`econ-writing-skill` commit `f2bf7a2` (2026-07-20) and `econ-paper-review-skill` v0.3.3, commit
+`f606772` (2026-11-07). A locally edited copy may hold more; the rule names only parts found in
+those commits. If the installed skill is a newer revision, recheck the parts named here before
+relying on them; if one is missing, say so and ask the owner; do not substitute a similar one.
+On a new paper it adds to [`staged-analysis.md`](staged-analysis.md), which wins where the
 two differ. On a paper in progress, section 2 of [`writing-with-ai.md`](writing-with-ai.md) already
 asks the same of external-facing prose.
 
@@ -29,9 +34,9 @@ and the R&R.
   needs a claim, it writes `[AUTHOR]`, with no placeholder magnitude or contribution wording.
 - `econ-review`'s "fairest concrete reframing", and any fix-plan edit to an author-owned part,
   goes back to the author as a question.
-- A method-specific check that either skill lists (for example the design-specific rows of
-  `econ-write`'s robustness table) is shown as that skill's suggestion, with its source line. It
-  is never a lab requirement; the lab requires none of them
+- A method-specific check that either skill lists (for example the per-design sections of
+  `econ-write`'s `identification-strategies.md`) is shown as that skill's suggestion, with its
+  source line. It is never a lab requirement; the lab requires none of them
   ([`meta-governance.md`](meta-governance.md)).
 - An analysis change that either skill suggests runs only as a Stage 3 spec card or a Stage 2
   operation, approved by the author.
@@ -51,8 +56,8 @@ mode before submission and for each R&R.
 Journal facts (limits, blinding, data and code, AI disclosure) are in
 [`field-journal-requirements.md`](../references/field-journal-requirements.md). A journal enters
 [`journal-profiles.md`](../references/journal-profiles.md) only after the owner approves a draft
-built from official pages (CLAUDE.md); AJAE is drafted first, other journals when a lab paper
-targets them.
+built from official pages (CLAUDE.md); AJAE was added after the owner approved its draft on
+2026-12-14, and other journals are drafted when a lab paper targets them.
 
 ## 3. Check the draft against the records
 
@@ -83,7 +88,8 @@ disclosed as one.
   `/submission-disclosures` uses the publisher's verified rule.
 - `econ-write`'s 150-word abstract ceiling: the target journal's verified limit wins (100 words at
   ERAE, JAAE and AEPP; see the requirements file).
-- No lab file cites or routes to `econ-write`'s method prescriptions.
+- No lab file adopts, requires or recommends a method prescription from either skill; section 1
+  sets how one is shown.
 
 ## Where the other decisions live
 
