@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 sync-personal-skills.py — keep the repository copies of the owner's personal
-skills paper-flow-map, termhumanwrite, paperhumanwrite, econ-paper-prefs, CCC
-and CCCX in step with the personal versions in ~/.claude/skills/.
+skills paper-flow-map, termhumanwrite, paperhumanwrite, econ-paper-prefs, CCC,
+CCCX and korhumanwrite in step with the personal versions in ~/.claude/skills/.
 
 The personal version is the source of truth. On the owner's PC Claude Code
 loads it, because a personal skill overrides a project skill of the same name
@@ -33,7 +33,12 @@ Repo-only edits, re-applied on every --apply:
     history) is replaced with a line saying these are the lab's default language rules;
   - CCCX/SKILL.md: the "Follow each provider's terms ..." line points to the
     provider-terms links in this repository's README.md instead of the runner's own
-    README, which is not shipped.
+    README, which is not shipped;
+  - korhumanwrite/SKILL.md: the line on where the rule documents came from and the
+    ".hwp" line, which names the owner's personal-skill path, get generic wording;
+  - korhumanwrite/references/: the first rule document's dated header line says who
+    wrote it, and three examples in the second that resemble the owner's research
+    topic are replaced with neutral ones.
 The owner's personal skill gpt-review is not bundled (owner decision 2026-12-14): CCC
 covers a one-shot GPT review with a two-turn run on the newest Astra at xhigh, and
 CCCX needs CCC's runner, so one GPT-review path is kept.
@@ -58,7 +63,7 @@ DEFAULT_SOURCE = Path.home() / ".claude" / "skills"
 # The same names are BUNDLED_SKILLS in check-spec-conformance.py, check-skill-integrity.py
 # and check-repo-hygiene.py: the first two treat findings inside these copies as advisories,
 # and check-repo-hygiene.py rejects machine paths and private links in them.
-SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX")
+SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite")
 
 EXCLUDE_DIRS = {"__pycache__"}
 EXCLUDE_SUFFIXES = (".pyc",)
@@ -118,6 +123,40 @@ LINE_EDITS = {
             "Lab default: these are the repository owner's language rules for papers, shipped "
             "as a starting point. Change your personal copy if your lab or journal differs. "
             "These rules apply equally to econ-write, econ-review and any other paper work."
+        ),
+    },
+    ("korhumanwrite", "SKILL.md"): {
+        "Both documents are in `references/` next to this file": (
+            "Both documents are in `references/` next to this file. Each lists its sources at "
+            "the end."
+        ),
+        "   - `.hwp`: `~/.claude/skills/termhumanwrite/": (
+            "   - `.hwp`: the sibling `termhumanwrite` skill's `tools/dump_text.py`, then "
+            "`iconv -f UTF-16 -t UTF-8`. Pass Windows paths, run Python with "
+            "`PYTHONUTF8=1 python -I`."
+        ),
+    },
+    # The rule documents: the header names who wrote them, and the examples that resemble the
+    # owner's own research topic are replaced with neutral ones.
+    ("korhumanwrite", "references/한국어-AI티-안-나는-글쓰기.md"): {
+        "작성일 2026-10-11.": (
+            "작성일 2026-10-11. 저장소 소유자의 요청으로 Claude가 국내 자료를 모아 검토하고 의견을 "
+            "정리한 문서다. 문서 안의 \"내\"는 이 문서를 쓴 Claude를 가리킨다. `/korhumanwrite`가 "
+            "규칙 출처로 읽는다."
+        ),
+    },
+    ("korhumanwrite", "references/글쓰기-지침-AI-문체-10가지.md"): {
+        "- **대신**: B만 쓴다.": (
+            '- **대신**: B만 쓴다. "이 연구는 단순한 현황 정리가 아니라 인과 분석이다" → '
+            '"이 연구는 보조금 단가 인상이 밀 재배면적을 얼마나 늘렸는지 추정한다."'
+        ),
+        "- **대신**: 내용을 바로 쓴다.": (
+            '- **대신**: 내용을 바로 쓴다. 실제로 덜 다뤄진 내용이면 그 근거를 쓴다. '
+            '"검토한 국내 연구 12편 가운데 지역별 효과를 따로 추정한 것은 1편이다."'
+        ),
+        "- **대신**: 무엇이 얼마나 달라지는지 쓴다.": (
+            '- **대신**: 무엇이 얼마나 달라지는지 쓴다. "단가를 ha당 50만 원 올리면 밀 면적이 약 '
+            '1,200ha 늘어난다." 크기를 모르면 모른다고 쓴다.'
         ),
     },
     ("CCCX", "SKILL.md"): {

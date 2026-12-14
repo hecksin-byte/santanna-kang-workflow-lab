@@ -68,7 +68,7 @@ DRAFT_PATTERNS = [
 # artifact link inside them is an error (owner decision 2026-11-29): the copies are shared, and
 # the sync script's repo-only edits exist to take such text out. The check is scoped to these
 # copies because template-owned files legitimately show example paths.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX"}
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite"}
 # Same pattern as LEAK in sync-personal-skills.py: a drive path (D:/, C:/Users/..., also with
 # backslashes), a home folder (/home/<name>/, /Users/<name>/), or a claude.ai artifact link.
 # A letter after a backslash is a regex escape (\d:\d), not a drive, and C:\Windows is the

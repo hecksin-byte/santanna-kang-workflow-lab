@@ -106,12 +106,13 @@ Claude가 한국어로 답하게 하려면 내 PC의 `~/.claude/CLAUDE.md`에 �
 
 - **`econ-write`, `econ-review`**: 다른 사람이 만든 스킬이라 저장소에 넣지 않았어요. 6단계 집필과 깊은 진단에 쓰려면 직접 설치하세요. 설치 주소와 라이선스(license)는 [사용설명서.md](../사용설명서.md) 10절에 있어요.
 - **`paperhumanwrite`, `termhumanwrite`**: 저장소에 들어 있어요. 영어 원고가 기본이고, 한국어 원고는 한국어 점검으로 바꿔서 해요. 다른 모델 두 개에게 검토받는 단계는 내가 쓸 수 있는 모델로 바꿔서 쓰세요.
+- **`korhumanwrite`**: 저장소에 들어 있어요. 완성된 한국어 글의 AI 문체를 점검하고, 고칠 곳을 표로 보여 준 뒤 승인한 것만 고쳐요. `/korhumanwrite`를 입력할 때만 작동해요. 규칙 문서 2개의 출처는 각 문서 끝에 있어요.
 - **`paper-flow-map`**: 논문 흐름 지도를 Claude 아티팩트(artifact) 페이지로 게시해요. 아티팩트를 게시할 수 있는 환경에서만 작동해요.
 - **`econ-paper-prefs`**: 저장소에 들어 있어요. 논문 본문·초록의 언어와 두 언어 초록 규칙이에요. Claude가 알아서 읽어요.
 - **`CCC`, `CCCX`**: 저장소에 들어 있어요. `/CCC`는 GPT Astra와 단계마다 논의하며 일하거나 결과물 하나를 검토받을 때 써요. `/CCCX`는 결정이 걸린 큰 판단을 세 모델(GPT Astra, Claude Opus, Gemini Neon)의 독립 의견과 교차 검토로 정할 때 써요. `CCC`에는 Codex CLI가, `CCCX`에는 Codex CLI, Claude Code CLI, Antigravity CLI(`agy`)가 필요해요. 각 회사의 약관은 [README.md](../README.md#provider-terms-for-ccc-and-cccx)의 "Provider terms for CCC and CCCX"에 있어요.
 - 배포본을 만든 사람의 `gpt-review`는 넣지 않았어요. `CCC`와 하는 일이 겹쳐서 하나만 남겼어요.
 
-저장소 검사(`./scripts/backtest.sh`)의 마지막 "personal-skills drift"는 스킬이 아니라 검사 단계의 이름이에요. 이 단계는 저장소에 든 개인 스킬 사본 6개가 배포본을 만든 사람의 PC(`~/.claude/skills/`)에 있는 원본과 같은지 비교해요. 원본은 그 PC에만 있어서, 다른 PC와 GitHub의 자동 검사에서는 "skipped" 한 줄을 찍고 넘어가요. 내 PC에서는 신경 쓰지 않아도 돼요.
+저장소 검사(`./scripts/backtest.sh`)의 마지막 "personal-skills drift"는 스킬이 아니라 검사 단계의 이름이에요. 이 단계는 저장소에 든 개인 스킬 사본 7개가 배포본을 만든 사람의 PC(`~/.claude/skills/`)에 있는 원본과 같은지 비교해요. 원본은 그 PC에만 있어서, 다른 PC와 GitHub의 자동 검사에서는 "skipped" 한 줄을 찍고 넘어가요. 내 PC에서는 신경 쓰지 않아도 돼요.
 
 ## 8. 기록이 남는 곳
 

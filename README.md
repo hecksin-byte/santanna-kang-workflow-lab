@@ -192,7 +192,7 @@ This workflow is designed as a **single hub for an entire research program** —
 ## What's Included
 
 <details>
-<summary><strong>18 agents, 71 skills, 40 rules, 11 hooks</strong> (click to expand)</summary>
+<summary><strong>18 agents, 72 skills, 40 rules, 11 hooks</strong> (click to expand)</summary>
 
 ### Agents (`.claude/agents/`)
 
@@ -294,6 +294,7 @@ This workflow is designed as a **single hub for an entire research program** —
 | `econ-paper-prefs` (2026-12-14) | The language rules for a paper: Korean or English body and abstract, a Korean + English bilingual abstract, and how `econ-write` and `econ-review` apply to a Korean manuscript. Claude reads it on its own whenever a paper's language comes up and alongside `econ-write` or `econ-review`. Bundled copy of the owner's personal skill (lab default; change your personal copy if your lab differs) |
 | `/CCC` (2026-12-14) | Work through a task stage by stage with the newest GPT Astra at `xhigh` reasoning, or get one finished deliverable reviewed by it in a two-turn run; every call goes to a ledger with retry and quota holds. Only when you type `/CCC`. Needs the Codex CLI signed in with ChatGPT. Bundled copy of the owner's personal skill |
 | `/CCCX` (2026-12-14) | A decision with something at stake (a design choice, a revision strategy, the structure of a paper): independent opinions from GPT Astra, Claude Opus and Gemini Neon, one fixed cross-review, then a blocker round on Claude's candidate. Only when you type `/CCCX`. Needs the Codex CLI, the Claude Code CLI and the Antigravity CLI (`agy`); uses the runner in `.claude/skills/CCC/scripts/`. Bundled copy of the owner's personal skill |
+| `/korhumanwrite` (2026-12-14) | The AI-style pass on a finished Korean text (report, paper, term paper, email): a scanner (`tools/scan_ko.py`) lists candidates, each is judged in context against two Korean rule documents in `references/` (each lists its sources), fixes are shown as a table, and the file is edited only after approval. `/paperhumanwrite` and `/termhumanwrite` use it for Korean manuscripts. Only when you type `/korhumanwrite`. Bundled copy of the owner's personal skill |
 
 The owner's personal skill `gpt-review` (a one-shot read-only Codex review through the Codex plugin) is not shipped: `/CCC` covers the same one-shot review with a two-turn run on a pinned model, and `/CCCX` needs `/CCC`'s runner anyway, so one GPT-review path is kept (owner decision 2026-12-14).
 
