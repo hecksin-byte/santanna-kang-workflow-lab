@@ -146,14 +146,18 @@ LINE_EDITS = {
             "leaves equations out (checked 2026-12-15): read a hit on a short cell line as "
             "table text."
         ),
-        "   - `.hwpx`, `.docx`: read with the `hwp-read` skill": (
-            "   - `.hwpx`: the same route as `.hwp` (Hangul opens both; checked 2026-12-14). "
-            "`.docx`: `pandoc -t plain --wrap=none`; without `--wrap=none` pandoc breaks "
-            "paragraphs at 72 columns and the connective-cluster check (`C4`) misses (checked "
-            "2026-12-15). Tables come out as text tables ruled with `-`, with `|` and `+` added "
-            "when a cell is merged or holds two paragraphs; indented or boxed cell text seldom "
-            "starts a line, so line-start checks rarely fire inside them. Equations come out as "
-            "plain text. "
+        # This prefix matches the personal line both before and after the owner pastes the
+        # released wording into it, and not the step-6 line that starts the same way.
+        "   - `.hwpx`, `.docx`: read": (
+            "   - `.hwpx`, `.docx`: read `.hwpx` by the same route as `.hwp` (Hangul opens both; "
+            "checked 2026-12-14), and `.docx` with `pandoc -t plain --wrap=none`. By default pandoc breaks paragraphs at 72 "
+            "columns, which can spread a paragraph's connectives over several lines so that the "
+            "connective-cluster check (`C4`) misses them (it did in testing, 2026-12-15). A "
+            "simple table comes out ruled with `-`; a table with a merged cell, or with a cell "
+            "that holds two paragraphs, comes out as a grid of `+`, `|` and `=` (each case "
+            "checked on its own). Cell text is indented or follows `|`, so in all three tested "
+            "tables a sentence-initial connective inside a cell was not flagged: read table "
+            "cells yourself. Equations come out as plain text. "
             "If the tool for the format is not installed, ask the "
             "user for a `.txt` or `.md` export. These two formats are report-only (see step 6)."
         ),
