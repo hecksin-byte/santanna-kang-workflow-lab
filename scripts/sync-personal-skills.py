@@ -37,7 +37,8 @@ Repo-only edits, re-applied on every --apply:
   - korhumanwrite/SKILL.md: the opening line, which names the session that built the
     skill, the line on where the rule documents came from and the
     ".hwp" line, which names the owner's personal-skill path, get generic wording; the
-    ".hwpx"/".docx" line drops the owner's `hwp-read` skill, which is not shipped;
+    ".hwpx"/".docx" line drops the owner's `hwp-read` skill, which is not shipped (the
+    two reading lines also note what the tested routes do with tables and equations);
   - korhumanwrite/references/: the first rule document's dated header line says who
     wrote it, and three examples in the second that resemble the owner's research
     topic are replaced with neutral ones.
@@ -140,11 +141,16 @@ LINE_EDITS = {
         "   - `.hwp`: `~/.claude/skills/termhumanwrite/": (
             "   - `.hwp`: the sibling `termhumanwrite` skill's `tools/dump_text.py`, then "
             "`iconv -f UTF-16 -t UTF-8`. Pass Windows paths, run Python with "
-            "`PYTHONUTF8=1 python -I`."
+            "`PYTHONUTF8=1 python -I`. The dump puts each table cell on its own line with no "
+            "table marker and leaves equations out (checked 2026-12-15): read a hit on a short "
+            "cell line as table text."
         ),
         "   - `.hwpx`, `.docx`: read with the `hwp-read` skill": (
             "   - `.hwpx`: the same route as `.hwp` (Hangul opens both; checked 2026-12-14). "
-            "`.docx`: `pandoc -t plain`. If the tool for the format is not installed, ask the "
+            "`.docx`: `pandoc -t plain --wrap=none`; without `--wrap=none` pandoc breaks "
+            "paragraphs at 72 columns and the connective-cluster check (`C4`) misses (checked "
+            "2026-12-15). Tables come out as dashed grids, equations as plain text. "
+            "If the tool for the format is not installed, ask the "
             "user for a `.txt` or `.md` export. These two formats are report-only (see step 6)."
         ),
     },
