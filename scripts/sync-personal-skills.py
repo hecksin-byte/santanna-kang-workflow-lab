@@ -141,15 +141,19 @@ LINE_EDITS = {
         "   - `.hwp`: `~/.claude/skills/termhumanwrite/": (
             "   - `.hwp`: the sibling `termhumanwrite` skill's `tools/dump_text.py`, then "
             "`iconv -f UTF-16 -t UTF-8`. Pass Windows paths, run Python with "
-            "`PYTHONUTF8=1 python -I`. The dump puts each table cell on its own line with no "
-            "table marker and leaves equations out (checked 2026-12-15): read a hit on a short "
-            "cell line as table text."
+            "`PYTHONUTF8=1 python -I`. The dump writes table cells in reading order with no "
+            "table marker, one line per paragraph in a cell (a merged cell appears once), and "
+            "leaves equations out (checked 2026-12-15): read a hit on a short cell line as "
+            "table text."
         ),
         "   - `.hwpx`, `.docx`: read with the `hwp-read` skill": (
             "   - `.hwpx`: the same route as `.hwp` (Hangul opens both; checked 2026-12-14). "
             "`.docx`: `pandoc -t plain --wrap=none`; without `--wrap=none` pandoc breaks "
             "paragraphs at 72 columns and the connective-cluster check (`C4`) misses (checked "
-            "2026-12-15). Tables come out as dashed grids, equations as plain text. "
+            "2026-12-15). Tables come out as text tables ruled with `-`, with `|` and `+` added "
+            "when a cell is merged or holds two paragraphs; indented or boxed cell text seldom "
+            "starts a line, so line-start checks rarely fire inside them. Equations come out as "
+            "plain text. "
             "If the tool for the format is not installed, ask the "
             "user for a `.txt` or `.md` export. These two formats are report-only (see step 6)."
         ),
