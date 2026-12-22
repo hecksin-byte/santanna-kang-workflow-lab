@@ -27,7 +27,7 @@ ITEMS = {
     "S 전환·범위 상승·결산": [r"[가-힣]+에서 [^.\n]{0,40}?(으로|로)(의)? ?(전환|이동|바뀌)", r"(을|를) 넘어 ", r"(이유다|이유입니다)\.",
                          r"결국 [^.\n]{0,30}(이어진다|이어집니다)", r"보다는 [^.\n]{0,20}가깝",
                          r"셈(이다|입니다)\."],
-    "T 번역투": [r"에 있어(서)? ", r"(을|를) 통해", r"(을|를) 가지고 있", r"되어진", r"에 의해 [가-힣]+(된|되)",
+    "T 번역투": [r"에 있어(서)? ", r"(을|를) 통해", r"되어진", r"에 의해 [가-힣]+(된|되)",
                r"(에서의|으로부터의|에로의)", r"(은|는) (명확하다|분명하다|명확합니다|분명합니다)"],
     "H 겹친 헤지": [r"(할|될|볼) 수 있을 것으로 (보인다|보입니다|예상)", r"가능성이 있을 수 있"],
     "F 빈 수식어·겹침": [r"(다양한|효과적으로|성공적으로)", r"중요하고 핵심적인", r"역할과 기능"],
@@ -42,7 +42,13 @@ COMPILED = {k: [re.compile(p, re.M) for p in v] for k, v in ITEMS.items()}
 # in one paragraph (one line = one paragraph). Uses the C list only: KatFish human essays used
 # "또", "그런데", "그리고" at line start far more often than the LLM essays did.
 CLUSTER = "C4 한 문단 문두 접속어 4회 이상"
-ALL_ITEMS = list(ITEMS) + [CLUSTER]
+# Paragraph-level rule from ko-bunyeoktu rules row S3 (2026-12-16, user request): "을/를 가지다"
+# is a normal dictionary use and common in human papers, so flag it only when it clusters
+# (3 or more in one paragraph). Replaces the old single-use T pattern "(을|를) 가지고 있".
+# "갖추다" (to equip) is a different verb and is excluded.
+GAJIDA_CLUSTER = "T3 한 문단 '을/를 가지다' 3회 이상"
+GAJIDA = re.compile(r"(을|를) (가[지진질졌져]|갖(?!추))")
+ALL_ITEMS = list(ITEMS) + [CLUSTER, GAJIDA_CLUSTER]
 
 
 def scan(text):
@@ -75,6 +81,11 @@ def scan(text):
         n = sum(len(rg.findall(ln)) for rg in COMPILED["C 문두 접속어"])
         if n >= 4:
             out[CLUSTER].append((i, f"{n} connectives: {ln[:50]}"))
+    out[GAJIDA_CLUSTER] = []
+    for i, ln in enumerate(text.split("\n"), 1):
+        n = len(GAJIDA.findall(ln))
+        if n >= 3:
+            out[GAJIDA_CLUSTER].append((i, f"{n}x 을/를 가지다: {ln[:50]}"))
     return out
 
 

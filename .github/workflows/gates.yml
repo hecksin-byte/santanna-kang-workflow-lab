@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check shared Claude and Codex workflow
+        run: python scripts/test-codex-workflow.py
       - name: Run gate suite
         env:
           # A replication-log or spec-ledger entry committed on the base branch must still

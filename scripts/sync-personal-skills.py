@@ -2,7 +2,7 @@
 """
 sync-personal-skills.py — keep the repository copies of the owner's personal
 skills paper-flow-map, termhumanwrite, paperhumanwrite, econ-paper-prefs, CCC,
-CCCX and korhumanwrite in step with the personal versions in ~/.claude/skills/.
+CCCX, korhumanwrite and ko-bunyeoktu in step with the personal versions in ~/.claude/skills/.
 
 The personal version is the source of truth. On the owner's PC Claude Code
 loads it, because a personal skill overrides a project skill of the same name
@@ -40,8 +40,12 @@ Repo-only edits, re-applied on every --apply:
     ".hwpx"/".docx" line drops the owner's `hwp-read` skill, which is not shipped (the
     two reading lines also note what the tested routes do with tables and equations);
   - korhumanwrite/references/: the first rule document's dated header line says who
-    wrote it, and three examples in the second that resemble the owner's research
-    topic are replaced with neutral ones.
+    wrote it, its 번역투 section points to the bundled ko-bunyeoktu folder instead of the
+    owner's personal-skill path, and three examples in the second that resemble the
+    owner's research topic are replaced with neutral ones;
+  - ko-bunyeoktu/: the lines that name the owner's term paper, an index and terms from
+    the owner's research, and the unshipped skills `hwp-read` and `ko-translate` get
+    generic wording.
 The owner's personal skill gpt-review is not bundled (owner decision 2026-12-14): CCC
 covers a one-shot GPT review with a two-turn run on the newest Astra at xhigh, and
 CCCX needs CCC's runner, so one GPT-review path is kept.
@@ -66,7 +70,7 @@ DEFAULT_SOURCE = Path.home() / ".claude" / "skills"
 # The same names are BUNDLED_SKILLS in check-spec-conformance.py, check-skill-integrity.py
 # and check-repo-hygiene.py: the first two treat findings inside these copies as advisories,
 # and check-repo-hygiene.py rejects machine paths and private links in them.
-SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite")
+SKILLS = ("paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite", "ko-bunyeoktu")
 
 EXCLUDE_DIRS = {"__pycache__"}
 EXCLUDE_SUFFIXES = (".pyc",)
@@ -170,6 +174,14 @@ LINE_EDITS = {
             "정리한 문서다. 문서 안의 \"내\"는 이 문서를 쓴 Claude를 가리킨다. `/korhumanwrite`가 "
             "규칙 출처로 읽는다."
         ),
+        "번역투의 꼴과 고치는 법은 `~/.claude/skills/ko-bunyeoktu/": (
+            "번역투의 꼴과 고치는 법은 함께 든 스킬 `ko-bunyeoktu`의 `references/bunyeoktu-rules.md` 한 "
+            "곳에만 둔다(사용자 결정 2026-12-16). 번역투 항목을 판정하거나 고칠 때는 그 문서를 끝까지 "
+            "읽고 행 번호(E1, S3 등)와 출처 쪽수를 함께 적는다. 이 절에 있던 10줄 표의 항목은 그 문서의 "
+            "E1·E2·E3·E5·E8, S1·S3·S5, F4와 3절(출처 미확인)로 모두 옮겼다. 아래 문단의 사람·LLM 빈도 "
+            "근거와 8절, `tools/scan_ko.py`의 `T 번역투` 목록은 AI 티를 재는 근거이므로 이 스킬에 남긴다. "
+            "`T` 목록을 고치면 그 문서의 E 행과 맞는지 함께 본다."
+        ),
     },
     ("korhumanwrite", "references/글쓰기-지침-AI-문체-10가지.md"): {
         "- **대신**: B만 쓴다.": (
@@ -183,6 +195,60 @@ LINE_EDITS = {
         "- **대신**: 무엇이 얼마나 달라지는지 쓴다.": (
             '- **대신**: 무엇이 얼마나 달라지는지 쓴다. "단가를 ha당 50만 원 올리면 밀 면적이 약 '
             '1,200ha 늘어난다." 크기를 모르면 모른다고 쓴다.'
+        ),
+    },
+    # The 번역투 table moved to ko-bunyeoktu (2026-12-16); the copy points to the sibling folder.
+    ("ko-bunyeoktu", "SKILL.md"): {
+        "when_to_use: Check Korean sentences": (
+            "when_to_use: Check Korean sentences or a Korean document for 번역투 (translationese - "
+            "English or Japanese structures copied into Korean) and propose fixes with the source "
+            "and page for each rule. Works on text written directly in Korean (papers, term papers, "
+            "reports), not only on translations. Use when the user says \"번역투\", \"번역 투\", "
+            "\"직역투\", \"번역체\", \"번역문 같아\", \"영어 직역 같아\", \"일본어 투\", or asks "
+            "whether a Korean sentence reads like a translation. Not for a general AI-style check "
+            "(/korhumanwrite) or for translating a text."
+        ),
+        "Built 2026-12-16 at the user's request": (
+            "Built 2026-12-16 at the repository owner's request. User decisions: model-invocable; "
+            "this skill's reference file is the single source of truth for 번역투 rules across skills."
+        ),
+        "1. **Scope.** Take the sentences": (
+            "1. **Scope.** Take the sentences the user gave, or the file and section they named. "
+            "Infer the genre (논문, 보고서, 일반); if unclear and it changes the advice (S1, S2, S3 "
+            "differ by genre), ask with a decision card. For `.hwp`/`.hwpx`, read the text by the "
+            "route in step 2 of the sibling `korhumanwrite` skill. Judge whole sentences in context "
+            "(user decision 2026-12-16): if you were given part of a sentence and the source file is "
+            "available, find and read the whole sentence and the sentence before it; parallel "
+            "clauses and the subject of the other clause change the verdict. If the file is not "
+            "available, judge what you have and say in the report that the rest of the sentence was "
+            "not seen."
+        ),
+        "   Before you report, compare each fix": (
+            "   Before you report, compare each fix with its 원문 (user decision 2026-12-16): in the "
+            "최소안 every change must sit inside a span listed under 걸린 곳; in the 권장안, inside a "
+            "걸린 곳 or 번역투 아님 span. In both, every span listed under 그대로 둔 것 must appear "
+            "unchanged. If not, rewrite the fix. Then check each fix itself against the E and S rows: "
+            "removing a form can expose a new hit (for example, \"지수 A의 경우 … 곱한다\" → \"지수 "
+            "A는 … 곱한다\" makes the index read as the doer of 곱한다, an S1 hit). If it does, rewrite "
+            "the fix."
+        ),
+        "- `korhumanwrite` (§4.4 of its reference)": (
+            "- `korhumanwrite` (§4.4 of its reference) points to this file instead of keeping its own "
+            "list. `korhumanwrite/tools/scan_ko.py` items `T 번역투` and `T3` (가지다 cluster) overlap "
+            "some rows but are not an exact mirror (see the rules file header); when rows change, "
+            "check that regex list too, and ask the user before changing the scanner."
+        ),
+    },
+    ("ko-bunyeoktu", "references/bunyeoktu-rules.md"): {
+        "- `ko-translate/SKILL.md` (its": (
+            "- `ko-translate`, a personal translation skill of the repository owner that is not "
+            "shipped here (its 번역투 ban list was replaced by a pointer to this file)."
+        ),
+        "- **Keep meaning.**": (
+            "- **Keep meaning.** A fix must keep the claim, numbers, terms, hedging strength and the "
+            "agent. Technical and field terms are never translationese (user decision recorded in "
+            "korhumanwrite). Project term rules (for example a term list in the project's AGENTS.md) "
+            "override any fix here."
         ),
     },
     ("CCCX", "SKILL.md"): {

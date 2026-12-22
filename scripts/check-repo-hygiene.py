@@ -13,6 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Files permitted at the repository root. Anything else is clutter until allowlisted.
 ROOT_ALLOW = {
+    # Codex project entry point and shared-workflow installation guide.
+    "AGENTS.md", "CODEX.md",
     "README.md", "CLAUDE.md", "MEMORY.md", "CHANGELOG.md", "TROUBLESHOOTING.md",
     "LICENSE", "CITATION.cff", ".gitignore", ".gitattributes",
     "Bibliography_base.bib", ".DS_Store",
@@ -34,6 +36,8 @@ ROOT_ALLOW = {
     "시작하기.md",
 }
 ROOT_ALLOW_DIRS = {
+    # Codex skill aliases and project-scoped role/hook registrations.
+    ".agents", ".codex",
     ".claude", ".git", ".github", ".githooks", ".vscode", "Figures", "Preambles",
     "Quarto", "Slides", "docs", "explorations", "guide", "master_supporting_docs",
     "quality_reports", "scripts", "templates",
@@ -68,7 +72,7 @@ DRAFT_PATTERNS = [
 # artifact link inside them is an error (owner decision 2026-11-29): the copies are shared, and
 # the sync script's repo-only edits exist to take such text out. The check is scoped to these
 # copies because template-owned files legitimately show example paths.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite"}
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite", "ko-bunyeoktu"}
 # Same pattern as LEAK in sync-personal-skills.py: a drive path (D:/, C:/Users/..., also with
 # backslashes), a home folder (/home/<name>/, /Users/<name>/), or a claude.ai artifact link.
 # A letter after a backslash is a regex escape (\d:\d), not a drive, and C:\Windows is the

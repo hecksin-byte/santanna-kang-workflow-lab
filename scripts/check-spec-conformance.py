@@ -19,7 +19,7 @@ NAME_RE = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 # the body-size finding is an advisory for them: shorten the personal version instead.
 # The name-format finding is an advisory too: CCC and CCCX keep the owner's upper-case
 # command names, and their Claude Code-only fields already rule out the portable surfaces.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite"}
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite", "ko-bunyeoktu"}
 
 def main():
     errs, warns = [], []

@@ -175,7 +175,7 @@ def tools_invoked_in_body(body: str) -> set[str]:
 # (keep this set equal to SKILLS there). They declare no allowed-tools, which only means
 # no tool is pre-approved; an edit here is overwritten by the next sync, so tool parity is
 # an advisory (P2) for them.
-BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite"}
+BUNDLED_SKILLS = {"paper-flow-map", "termhumanwrite", "paperhumanwrite", "econ-paper-prefs", "CCC", "CCCX", "korhumanwrite", "ko-bunyeoktu"}
 
 
 def check_tool_parity() -> list[tuple[str, str, str]]:

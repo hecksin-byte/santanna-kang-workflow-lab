@@ -1,0 +1,129 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" git-guardrails.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" git-guardrails.py",
+            "timeout": 20
+          }
+        ],
+        "matcher": "^(Bash|Write|Edit|MultiEdit)$"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" root-of-trust-guard.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" root-of-trust-guard.py",
+            "timeout": 20
+          }
+        ],
+        "matcher": "^(Bash)$"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" issue-guard.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" issue-guard.py",
+            "timeout": 10
+          }
+        ],
+        "matcher": "^(Bash)$"
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" pre-compact.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" pre-compact.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" post-compact-restore.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" post-compact-restore.py",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(compact|resume)$"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" session-handoff.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" session-handoff.py",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" open-issues.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" open-issues.py",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(startup)$"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" session-handoff.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" session-handoff.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" context-monitor.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" context-monitor.py",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(Bash|Agent|Task)$"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" claim-reconcile.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" claim-reconcile.py",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(Write|Edit|MultiEdit)$"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" log-reminder.py",
+            "commandWindows": "python -I -X utf8 \"$(git rev-parse --show-toplevel)/scripts/codex-hook.py\" log-reminder.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

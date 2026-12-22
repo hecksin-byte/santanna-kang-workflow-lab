@@ -50,6 +50,10 @@ For a new paper, from the first request on — a plain "run a regression" includ
 
 ---
 
+## Shared workflow maintenance
+
+Claude and Codex read the same project policy, rules, skills, agent bodies, hook scripts and paper records. Edit shared behavior here or in the canonical `.claude/` sources, following the personal-skill precedence above. See [CODEX.md](CODEX.md) for client mappings. When changing role metadata or hook registrations, run `python scripts/sync-codex.py --apply` and include the generated registrations. Verify with `python scripts/sync-codex.py --check`. Keep client-only settings separate.
+
 ## Scope Discipline
 
 Scope follows the global rules. Records the rules themselves require (plans, archive READMEs, ledger rows) are part of the task, not additions.

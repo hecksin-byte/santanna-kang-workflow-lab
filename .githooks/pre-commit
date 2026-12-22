@@ -55,6 +55,13 @@ fi
 
 FAIL=0
 
+# Check generated registrations when either client changes their inputs. Plain
+# Markdown edits already reach both clients via the same tracked source.
+if grep -E '^(\.agents/|\.codex/|\.claude/(agents/|settings\.json$)|scripts/(sync-codex|codex-hook)\.py$)' \
+        >/dev/null <<< "$_staged"; then
+    python3 scripts/sync-codex.py --check || FAIL=1
+fi
+
 # The hook battery re-fires every guard hook and is most of the suite's run time.
 # Its result can change when a hook, hook settings, this git hook, the battery
 # or its quality-scorer regression fixtures change. Skip it locally otherwise;
