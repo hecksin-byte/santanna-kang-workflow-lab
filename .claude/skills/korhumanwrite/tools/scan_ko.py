@@ -70,12 +70,22 @@ def scan(text):
 
     out = {}
     for item, regs in COMPILED.items():
-        hits = set()
-        for rg in regs:
-            for m in rg.finditer(text):
-                ctx = text[max(0, m.start() - 30):m.end() + 30].replace("\n", " ")
-                hits.add((line_of(m.start()), ctx))
-        out[item] = sorted(hits)
+        # Two patterns of one item that hit the same phrase count once: same start, or a
+        # partial overlap. A match inside a longer one stays separate (a second frame that a
+        # two-sentence pattern happens to cover).
+        spans = sorted({(m.start(), m.end()) for rg in regs for m in rg.finditer(text)},
+                       key=lambda s: (s[0], -s[1]))
+        kept = []
+        for a, b in spans:
+            if kept and (a == kept[-1][0] or a < kept[-1][1] < b):
+                kept[-1][1] = max(kept[-1][1], b)
+            else:
+                kept.append([a, b])
+        hits = []
+        for a, b in kept:
+            ctx = text[max(0, a - 30):b + 30].replace("\n", " ")
+            hits.append((line_of(a), ctx))
+        out[item] = hits
     out[CLUSTER] = []
     for i, ln in enumerate(text.split("\n"), 1):
         n = sum(len(rg.findall(ln)) for rg in COMPILED["C 문두 접속어"])
